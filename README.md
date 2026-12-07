@@ -21,14 +21,6 @@ Everything is from RangeConverter's free 6-max cash charts:
 They're solver charts with every hand rounded to 0, 50 or 100%. Opens are 2.5bb,
 or 3bb from the small blind.
 
-The charts are only published as PDFs of coloured grids, so I read them off the
-images with a script instead of typing them in. `tools/extract_rc_charts.py`
-reads each cell by colour, and `tools/build_ranges.py` turns that into
-`ranges.js` and checks every chart against the totals printed in the PDF. Fold
-frequencies come out within about 1.5 points for opens and 3-bet spots, and
-within about 5 for 4-bet spots. The 4-bet gap is mostly rare 4-bets that round
-down to zero in the published charts.
-
 ## What's missing
 
 - Limped pots and ante games. No charts for those yet.
