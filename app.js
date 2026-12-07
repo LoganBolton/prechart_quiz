@@ -1,0 +1,757 @@
+// Quiz UI: deals marginal hands, draws the pixel table, grades the answer.
+(function () {
+  'use strict';
+
+  var L = window.Logic, SETS = window.RANGE_SETS;
+  var $ = function (id) { return document.getElementById(id); };
+  var css = getComputedStyle(document.documentElement);
+  var C = function (n) { return css.getPropertyValue('--' + n).trim(); };
+
+  var POS = {
+    6: ['LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'],
+    8: ['UTG', 'UTG1', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB']
+  };
+  var TAG = { UTG1: 'UTG+1' };
+  // Stage is 118x138 logical pixels. The table is a stadium: a 24-wide
+  // straight section with a radius-32 half circle on each end.
+  var STAGE_W = 118, STAGE_H = 138, CX = 59, CY = 54, HALF_STRAIGHT = 12, R_TABLE = 32, R_FELT = 27;
+  // Seat centres, clockwise from hero at the bottom centre.
+  var SEATS = {
+    6: [[59, 92], [15, 72], [15, 36], [59, 16], [103, 36], [103, 72]],
+    8: [[59, 92], [25, 83], [11, 54], [25, 22], [59, 16], [93, 22], [107, 54], [93, 83]]
+  };
+
+  // ---------- sprites ----------
+  var SPR = {
+    chip: [
+      '  ooooo  ',
+      ' occwcco ',
+      'occrrrcco',
+      'ocrcccrco',
+      'owrcccrwo',
+      'ocrcccrco',
+      'occrrrcco',
+      ' occwcco ',
+      '  ooooo  '],
+    dealer: [
+      '  ooooo  ',
+      ' owwwwwo ',
+      'owwddwwwo',
+      'owwdwdwwo',
+      'owwdwdwwo',
+      'owwdwdwwo',
+      'owwddwwwo',
+      ' owwwwwo ',
+      '  ooooo  '],
+    fold: [
+      'xx     xx',
+      'xxx   xxx',
+      ' xxx xxx ',
+      '  xxxxx  ',
+      '   xxx   ',
+      '  xxxxx  ',
+      ' xxx xxx ',
+      'xxx   xxx',
+      'xx     xx'],
+    call: [
+      '  xxxxx  ',
+      ' xxxxxxx ',
+      'xxx   xxx',
+      'xx     xx',
+      'xx     xx',
+      'xx     xx',
+      'xxx   xxx',
+      ' xxxxxxx ',
+      '  xxxxx  '],
+    raise: [
+      '    x    ',
+      '   xxx   ',
+      '  xxxxx  ',
+      ' xxxxxxx ',
+      'xxxxxxxxx',
+      '   xxx   ',
+      '   xxx   ',
+      '   xxx   ',
+      '   xxx   '],
+    threebet: [
+      '    x    ',
+      '   xxx   ',
+      '  xx xx  ',
+      ' xx   xx ',
+      '         ',
+      '    x    ',
+      '   xxx   ',
+      '  xx xx  ',
+      ' xx   xx '],
+    fourbet: [
+      '    x    ',
+      '   xxx   ',
+      '  xx xx  ',
+      ' xx   xx ',
+      '    x    ',
+      '   xxx   ',
+      '  xx xx  ',
+      ' xx   xx ',
+      '    x    ',
+      '   xxx   ',
+      '  xx xx  ',
+      ' xx   xx '],
+    back: [
+      '   x   ',
+      '  xx   ',
+      ' xxxxxx',
+      'xxxxxxx',
+      ' xxxxxx',
+      '  xx   ',
+      '   x   '],
+    help: [
+      ' xxxxx ',
+      'xx   xx',
+      'xx   xx',
+      '    xx ',
+      '   xx  ',
+      '   xx  ',
+      '       ',
+      '   xx  ',
+      '   xx  '],
+    gear: [
+      '      xxx      ',
+      '   x  xxx  x   ',
+      '  xxx xxx xxx  ',
+      ' xxxxxxxxxxxxx ',
+      '  xxxxxxxxxxx  ',
+      '  xxxx   xxxx  ',
+      'xxxxx     xxxxx',
+      'xxxxx     xxxxx',
+      'xxxxx     xxxxx',
+      '  xxxx   xxxx  ',
+      '  xxxxxxxxxxx  ',
+      ' xxxxxxxxxxxxx ',
+      '  xxx xxx xxx  ',
+      '   x  xxx  x   ',
+      '      xxx      '],
+    next: [
+      'xx       ',
+      'xxxx     ',
+      'xxxxxx   ',
+      'xxxxxxxx ',
+      'xxxxxxxxx',
+      'xxxxxxxx ',
+      'xxxxxx   ',
+      'xxxx     ',
+      'xx       '],
+    lock: [
+      '  xxx  ',
+      ' x   x ',
+      ' x   x ',
+      'xxxxxxx',
+      'xxxxxxx',
+      'xxx xxx',
+      'xxxxxxx',
+      'xxxxxxx'],
+    flame: [
+      '   f   ',
+      '   ff  ',
+      '  fff  ',
+      ' ffff f',
+      ' ffffff',
+      'fffyfff',
+      'ffyyyff',
+      ' fyyyf ',
+      '  fff  '],
+    s: [
+      '   x   ',
+      '  xxx  ',
+      ' xxxxx ',
+      'xxxxxxx',
+      'xx x xx',
+      '   x   ',
+      '  xxx  '],
+    h: [
+      ' xx xx ',
+      'xxxxxxx',
+      'xxxxxxx',
+      'xxxxxxx',
+      ' xxxxx ',
+      '  xxx  ',
+      '   x   '],
+    d: [
+      '   x   ',
+      '  xxx  ',
+      ' xxxxx ',
+      'xxxxxxx',
+      ' xxxxx ',
+      '  xxx  ',
+      '   x   '],
+    c: [
+      '  xxx  ',
+      '  xxx  ',
+      'xxxxxxx',
+      'xxxxxxx',
+      'xx x xx',
+      '   x   ',
+      '  xxx  ']
+  };
+  var SUIT_COLOR = { s: '#151b2b', h: '#e0304e', d: '#2f6fe0', c: '#1f9a55' };
+  var CHIP = {
+    blind: { o: '#05070d', c: '#3b6fd9', r: '#9cc0ff', w: '#ffffff' },
+    raise: { o: '#05070d', c: '#e0304e', r: '#ffa3b3', w: '#ffffff' },
+    limp: { o: '#05070d', c: '#1f9a55', r: '#8feebb', w: '#ffffff' },
+    ante: { o: '#05070d', c: '#d9a900', r: '#ffe88f', w: '#ffffff' }
+  };
+
+  // Builds a sprite as an inline SVG, one square per cell (runs of one colour
+  // in a row are merged). `size` is a CSS length for one cell, so stage
+  // sprites pass "var(--u)" and UI sprites pass "4px". Each sprite and
+  // palette is built once and cloned after that; a canvas per sprite would
+  // run the browser out of canvas memory over a long session.
+  var SVG = 'http://www.w3.org/2000/svg', sprCache = {};
+  function spr(name, pal, size) {
+    var rows = SPR[name], w = rows[0].length, h = rows.length, key = name + '|' + JSON.stringify(pal), svg = sprCache[key];
+    if (!svg) {
+      svg = sprCache[key] = document.createElementNS(SVG, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.setAttribute('shape-rendering', 'crispEdges');
+      svg.setAttribute('class', 'px');
+      svg.setAttribute('aria-hidden', 'true');
+      rows.forEach(function (row, y) {
+        for (var x = 0; x < row.length;) {
+          var col = pal[row[x]], x0 = x;
+          while (x < row.length && pal[row[x]] === col) x++;
+          if (!col) continue;
+          var r = document.createElementNS(SVG, 'rect');
+          r.setAttribute('x', x0); r.setAttribute('y', y); r.setAttribute('width', x - x0); r.setAttribute('height', 1);
+          r.setAttribute('fill', col);
+          svg.appendChild(r);
+        }
+      });
+    }
+    var c = svg.cloneNode(true);
+    c.style.width = 'calc(' + size + ' * ' + w + ')';
+    c.style.height = 'calc(' + size + ' * ' + h + ')';
+    return c;
+  }
+  var U = 'var(--u)';
+  function place(el, x, y) {
+    el.style.left = 'calc(' + U + ' * ' + Math.round(x) + ')';
+    el.style.top = 'calc(' + U + ' * ' + Math.round(y) + ')';
+    return el;
+  }
+
+  // ---------- state ----------
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('pet.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('pet.' + k, JSON.stringify(v)); } catch (e) { /* storage may be unavailable */ } }
+  };
+  var DEFAULTS = { seats: 6, depth: 200, rake: 'low', modes: ['open'], limp: false, ante: false };
+  var settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
+  var misses = store.get('misses', {});
+  var streak = 0, history = [], current = null, answered = false, lastKey = '', timer = 0;
+  // prev: the last hand that was answered. review: the live hand, parked while prev is on screen.
+  var prev = null, review = null;
+
+  // Compile every spot once.
+  SETS.forEach(function (set) {
+    set.spots.forEach(function (sp) {
+      sp.set = set;
+      sp.key = set.id + '/' + sp.id; // the same spot id exists in every set
+      sp.compiled = L.compile(sp);
+      sp.pool = L.marginal(sp.compiled);
+    });
+  });
+
+  function spotsFor(s) {
+    var out = [];
+    SETS.forEach(function (set) {
+      if (!!set.ante !== !!s.ante || set.depthBb !== s.depth || (set.rake || 'low') !== s.rake) return;
+      set.spots.forEach(function (sp) {
+        if (POS[s.seats].indexOf(sp.hero) < 0 || !sp.pool.length) return;
+        var open = s.modes.indexOf('open') >= 0, three = s.modes.indexOf('3bet') >= 0, four = s.modes.indexOf('4bet') >= 0;
+        if ((sp.type === 'rfi' && open) || (sp.type === 'limp' && open && s.limp) ||
+            (sp.type === 'vsopen' && three) || (sp.type === 'vs3bet' && four)) out.push(sp);
+      });
+    });
+    return out;
+  }
+  function withSetting(patch) { return Object.assign({}, settings, patch); }
+  if (!spotsFor(settings).length) settings = Object.assign({}, DEFAULTS);
+
+  // ---------- dealing ----------
+  function pickWeighted(items, weight) {
+    var total = 0, i;
+    for (i = 0; i < items.length; i++) total += weight(items[i]);
+    var r = Math.random() * total;
+    for (i = 0; i < items.length; i++) { r -= weight(items[i]); if (r <= 0) return items[i]; }
+    return items[items.length - 1];
+  }
+  function deal() {
+    if (current && answered) prev = current;
+    // Pick the kind of decision first, so each quiz that is switched on comes
+    // up equally often however many charts it has.
+    var all = spotsFor(settings), kinds = [];
+    all.forEach(function (sp) { if (kinds.indexOf(sp.type) < 0) kinds.push(sp.type); });
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    var spots = all.filter(function (sp) { return sp.type === kind; });
+    var spot = spots[Math.floor(Math.random() * spots.length)];
+    var pool = spot.pool.filter(function (p) { return spot.key + ':' + p.hand !== lastKey; });
+    var pick = pickWeighted(pool, function (p) {
+      return p.w * (1 + 2 * Math.min(misses[spot.key + ':' + p.hand] || 0, 3));
+    });
+    var h = L.BY_KEY[pick.hand], suits = ['s', 'h', 'd', 'c'];
+    var s1 = suits[Math.floor(Math.random() * 4)], s2 = s1;
+    if (h.type !== 's') { var rest = suits.filter(function (x) { return x !== s1; }); s2 = rest[Math.floor(Math.random() * 3)]; }
+    lastKey = spot.key + ':' + pick.hand;
+    current = {
+      spot: spot, hand: pick.hand, key: lastKey,
+      cards: [{ r: L.RANKS[h.hi], s: s1 }, { r: L.RANKS[h.lo], s: s2 }],
+      accept: spot.compiled.accept(pick.hand)
+    };
+    answered = false;
+    render();
+  }
+
+  // ---------- drawing ----------
+  function tableDist(x, y) {
+    var dx = Math.max(Math.abs(x - CX) - HALF_STRAIGHT, 0), dy = y - CY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function drawFelt() {
+    var g = $('felt').getContext('2d');
+    g.clearRect(0, 0, STAGE_W, STAGE_H);
+    for (var y = 0; y < STAGE_H; y++) {
+      for (var x = 0; x < STAGE_W; x++) {
+        var d = tableDist(x + 0.5, y + 0.5);
+        if (d > R_TABLE + 1) continue;
+        var col;
+        if (d > R_TABLE) col = '#05070d';
+        else if (d > R_FELT + 1) col = y + 0.5 < CY - 6 ? '#3a4467' : '#2b3454';
+        else if (d > R_FELT) col = '#05070d';
+        else if (d > R_FELT - 7 && d <= R_FELT - 6) col = '#17725f';
+        else col = '#12614f';
+        g.fillStyle = col; g.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+  // A point on the line from a seat to the table centre: 0 = seat, 1 = centre.
+  function inFront(seat, f) {
+    // Seats on the top and bottom rows keep their chips almost straight in
+    // front of the plate instead of drifting toward the middle of the table.
+    var row = Math.abs(seat[1] - CY) > 30 && f < 0.6;
+    return [seat[0] + (CX - seat[0]) * (row ? 0.25 : f), seat[1] + (CY - seat[1]) * (row ? f + 0.05 : f)];
+  }
+  // The same point pushed `n` logical pixels further toward the table centre.
+  function ahead(seat, f, n) {
+    var p = inFront(seat, f), vx = CX - p[0], vy = CY - p[1], len = Math.sqrt(vx * vx + vy * vy) || 1;
+    return [p[0] + (vx / len) * n, p[1] + (vy / len) * n];
+  }
+  // The same point moved `side` logical pixels to either side:
+  // [further inside the table, nearer the rail].
+  function sides(seat, f, side) {
+    var p = inFront(seat, f), vx = CX - seat[0], vy = CY - seat[1], len = Math.sqrt(vx * vx + vy * vy) || 1;
+    var a = [p[0] - (vy / len) * side, p[1] + (vx / len) * side], b = [p[0] + (vy / len) * side, p[1] - (vx / len) * side];
+    return tableDist(a[0], a[1]) <= tableDist(b[0], b[1]) ? [a, b] : [b, a];
+  }
+  // The smallest move toward the table centre that puts every stack in
+  // `list` ([x, y, chips]) wholly on the felt, clear of the rail.
+  function ontoFelt(list) {
+    var mx = 0, my = 0;
+    list.forEach(function (p) { mx += p[0] / list.length; my += p[1] / list.length; });
+    var vx = CX - mx, vy = CY - my, len = Math.sqrt(vx * vx + vy * vy) || 1, t = 0;
+    function fits() {
+      return list.every(function (p) {
+        var x = Math.round(p[0] + (vx / len) * t - 4.5) + 4.5, y = p[1] + (vy / len) * t, h = 4.5 + (p[2] - 1);
+        // Outline of a stack: a 9-wide column with its corners cut by 2.
+        return [[-2.5, -h], [2.5, -h], [-4.5, 2 - h], [4.5, 2 - h], [-4.5, h - 2], [4.5, h - 2], [-2.5, h], [2.5, h]]
+          .every(function (c) { return tableDist(x + c[0], y + c[1]) <= R_FELT - 0.5; });
+      });
+    }
+    while (t < 30 && !fits()) t += 0.5;
+    return [(vx / len) * t, (vy / len) * t];
+  }
+  function chipStack(n, pal, x, y) {
+    var box = document.createElement('div');
+    box.className = 'stack';
+    for (var i = 0; i < n; i++) {
+      var c = spr('chip', pal, U);
+      c.style.top = 'calc(' + U + ' * ' + (2 * (n - 1 - i)) + ')';
+      box.appendChild(c);
+    }
+    return place(box, x - 4.5, y - 4.5 - (n - 1));
+  }
+
+  // What each seat has done before the action reaches hero.
+  function seatState(spot, pos, order) {
+    var hero = order.indexOf(spot.hero), i = order.indexOf(pos);
+    if (spot.type === 'vsopen' && pos === spot.opener) return 'raise';
+    // Facing a 3-bet: hero opened, one seat re-raised, everyone else is out.
+    if (spot.type === 'vs3bet') return pos === spot.threebettor ? 'raise' : 'folded';
+    if (spot.type === 'limp' && spot.limpers.indexOf(pos) >= 0) return 'limp';
+    if (pos === 'SB' || pos === 'BB') return i < hero ? 'folded' : 'blind';
+    return i < hero ? 'folded' : 'wait';
+  }
+
+  // Seats, chips and the dealer button for the current hand.
+  function renderSeats() {
+    var spot = current.spot, n = settings.seats, order = POS[n], heroIdx = order.indexOf(spot.hero);
+    var seats = $('seats');
+    seats.textContent = '';
+    var placed = [], dealerSpots = []; // chip stacks put down so far: [x, y, chips]
+    for (var k = 0; k < n; k++) {
+      var pos = order[(heroIdx + k) % n], at = SEATS[n][k];
+      var state = k === 0 ? 'hero' : seatState(spot, pos, order);
+      var seat = document.createElement('div'), plate = document.createElement('div');
+      var label = TAG[pos] || pos, wide = label.length > 4;
+      seat.className = 'seat ' + state + (wide ? ' wide' : '');
+      plate.className = 'plate';
+      plate.textContent = label;
+      seat.appendChild(plate);
+      seats.appendChild(place(seat, at[0] - (wide ? 10.5 : 8.5), at[1] - 2));
+
+      // Chips sit right in front of the seat that put them in.
+      var bet = inFront(at, 0.4), twoStacks = state === 'raise' && spot.type === 'vs3bet';
+      var out = null, pal = CHIP.blind; // out: [x, y, chips] per stack
+      if (twoStacks) {
+        // A 3-bet is two stacks, so it reads as bigger than hero's open. They
+        // sit side by side, tight against the seat that made it.
+        var pair = sides(at, 0.36, 5).sort(function (p, q) { return p[1] - q[1]; }); // nearer stack drawn last
+        out = [[pair[0][0], pair[0][1], 5], [pair[1][0], pair[1][1], 4]]; pal = CHIP.raise;
+      }
+      else if (state === 'raise' || (k === 0 && spot.type === 'vs3bet')) { out = [[bet[0], bet[1], 4]]; pal = CHIP.raise; }
+      else if (state === 'limp') { out = [[bet[0], bet[1], 2]]; pal = CHIP.limp; }
+      else if (pos === 'SB') out = [[bet[0], bet[1], 1]];
+      else if (pos === 'BB') out = [[bet[0], bet[1], 2]];
+      var shift = out ? ontoFelt(out) : [0, 0];
+      (out || []).forEach(function (st) {
+        seats.appendChild(chipStack(st[2], pal, st[0] + shift[0], st[1] + shift[1]));
+        placed.push([st[0] + shift[0], st[1] + shift[1], st[2]]);
+      });
+      if (spot.set.ante) {
+        var an = inFront(at, 0.82);
+        seats.appendChild(chipStack(1, CHIP.ante, an[0], an[1]));
+      }
+      if (pos === 'BTN') {
+        // The dealer button also sits right in front of its seat. With chips
+        // out it tries beside them, then further in, until it is clear.
+        var near = sides(at, 0.4, 11), far = sides(at, 0.4, 16);
+        dealerSpots = (out ? [] : [inFront(at, 0.4)]).concat(
+          twoStacks ? [ahead(at, 0.36, 14), near[0], near[1]] : [near[0], near[1], ahead(at, 0.4, 13)],
+          [far[0], far[1], ahead(at, 0.4, 19)]
+        ).map(function (d) {
+          d = [d[0] + shift[0], d[1] + shift[1]];
+          var ds = ontoFelt([[d[0], d[1], 1]]);
+          return [d[0] + ds[0], d[1] + ds[1]];
+        });
+      }
+    }
+    // Placed after every seat's chips are down, so it never covers any of them.
+    var clear = dealerSpots.filter(function (d) {
+      return placed.every(function (st) { return Math.abs(d[0] - st[0]) >= 10 || Math.abs(d[1] - st[1]) >= 10 + (st[2] - 1); });
+    })[0] || dealerSpots[0];
+    if (clear) seats.appendChild(place(spr('dealer', { o: '#05070d', w: '#ffffff', d: '#05070d' }, U), clear[0] - 4.5, clear[1] - 4.5));
+  }
+
+  function renderCards() {
+    var cards = $('cards');
+    cards.textContent = '';
+    current.cards.forEach(function (c) {
+      var el = document.createElement('div');
+      el.className = 'card';
+      var b = document.createElement('b');
+      b.textContent = c.r;
+      b.style.color = SUIT_COLOR[c.s];
+      el.appendChild(b);
+      el.appendChild(spr(c.s, { x: SUIT_COLOR[c.s] }, 'var(--u) * 2'));
+      cards.appendChild(el);
+    });
+    var names = { s: 'spades', h: 'hearts', d: 'diamonds', c: 'clubs' };
+    cards.setAttribute('aria-label', current.cards.map(function (c) { return c.r + ' of ' + names[c.s]; }).join(', '));
+  }
+
+  var ICON = { fold: 'fold', call: 'call', raise: 'raise' };
+  var FILL = { r: C('raise'), c: C('call'), f: '#202a49' };
+  var LABEL = { fold: 'Fold', call: 'Call', raise: 'Raise' };
+  var RAISE_ICON = { vsopen: 'threebet', vs3bet: 'fourbet' }, RAISE_LABEL = { vsopen: '3-bet', vs3bet: '4-bet' };
+  function icon(a, spot) { return (a === 'raise' && RAISE_ICON[spot.type]) || ICON[a]; }
+  function actionButton(a, spot) {
+    var b = document.createElement('button');
+    b.className = 'act ' + a;
+    b.dataset.a = a;
+    b.setAttribute('aria-label', (a === 'raise' && RAISE_LABEL[spot.type]) || LABEL[a]);
+    b.appendChild(spr(icon(a, spot), { x: C('bg') }, '5px'));
+    b.addEventListener('click', function () { answer(a); });
+    return b;
+  }
+  function renderActions() {
+    var box = $('actions');
+    box.textContent = '';
+    current.spot.compiled.actions.forEach(function (a) { box.appendChild(actionButton(a, current.spot)); });
+  }
+
+  function renderChart() {
+    var grid = $('grid'), R = L.RANKS, comp = current.spot.compiled;
+    grid.textContent = '';
+    for (var i = -1; i < 13; i++) {
+      for (var j = -1; j < 13; j++) {
+        var el;
+        if (i < 0 || j < 0) {
+          el = document.createElement('span');
+          el.textContent = i < 0 && j < 0 ? '' : R[i < 0 ? j : i];
+        } else {
+          var k = i === j ? R[i] + R[j] : i < j ? R[i] + R[j] + 's' : R[j] + R[i] + 'o';
+          el = document.createElement('i');
+          var cat = comp.category(k);
+          if (cat.length === 2) {
+            el.style.background = 'linear-gradient(90deg, ' + FILL[cat[0]] + ' 50%, ' + FILL[cat[1]] + ' 50%)';
+          } else {
+            el.className = cat;
+          }
+          if (k === current.hand) el.className += ' me';
+        }
+        grid.appendChild(el);
+      }
+    }
+    var legend = $('legend');
+    legend.textContent = '';
+    var tag = document.createElement('span'), versus = current.spot.opener || current.spot.threebettor;
+    tag.textContent = (TAG[current.spot.hero] || current.spot.hero) + (versus ? ' v ' + (TAG[versus] || versus) : '');
+    legend.appendChild(tag);
+    comp.actions.slice().reverse().forEach(function (a) {
+      var d = document.createElement('div'), sw = document.createElement('i');
+      sw.className = a;
+      d.appendChild(sw);
+      d.appendChild(spr(icon(a, current.spot), { x: C(a) }, 'var(--u) * 0.6'));
+      legend.appendChild(d);
+    });
+  }
+
+  function renderBar() {
+    $('streak').textContent = streak;
+    var pips = $('pips');
+    pips.textContent = '';
+    for (var i = 0; i < 12; i++) {
+      var p = document.createElement('i'), h = history[history.length - 12 + i];
+      var slot = history.length >= 12 ? h : history[i];
+      if (slot === true) p.className = 'ok'; else if (slot === false) p.className = 'bad';
+      pips.appendChild(p);
+    }
+  }
+
+  function render() {
+    $('chart').hidden = true;
+    $('peekBtn').setAttribute('aria-pressed', 'false');
+    $('backBtn').setAttribute('aria-pressed', 'false');
+    $('backBtn').disabled = !prev;
+    $('stage').className = '';
+    renderSeats();
+    renderCards();
+    renderActions();
+    renderBar();
+  }
+
+  // ---------- answering ----------
+  function answer(a) {
+    if (answered) return;
+    answered = true;
+    $('peekBtn').setAttribute('aria-pressed', 'false');
+    var ok = current.accept.indexOf(a) >= 0;
+    history.push(ok);
+    if (history.length > 60) history.shift();
+    streak = ok ? streak + 1 : 0;
+    if (ok) { if (misses[current.key]) misses[current.key]--; }
+    else misses[current.key] = (misses[current.key] || 0) + 1;
+    store.set('misses', misses);
+    renderBar();
+    var stage = $('stage');
+    stage.className = '';
+    void stage.offsetWidth; // restart the flash animation
+    stage.className = ok ? 'ok' : 'bad';
+    Array.prototype.forEach.call($('actions').children, function (b) {
+      b.disabled = true;
+      if (current.accept.indexOf(b.dataset.a) >= 0) b.classList.add('right'); else b.classList.add('dim');
+    });
+    clearTimeout(timer);
+    if (ok) {
+      timer = setTimeout(deal, 550);
+    } else {
+      renderChart();
+      $('chart').hidden = false;
+      timer = setTimeout(showNext, 700);
+    }
+  }
+  // Peeking at the chart before answering: it pops up over the table and a
+  // second tap puts it away, with the same hand still waiting for an answer.
+  // No pip and no streak change, but the hand is marked to come back sooner.
+  function togglePeek() {
+    if (answered) return;
+    var chart = $('chart'), opening = chart.hidden;
+    if (opening) {
+      if (!current.peeked) {
+        current.peeked = true;
+        misses[current.key] = (misses[current.key] || 0) + 1;
+        store.set('misses', misses);
+      }
+      renderChart();
+    }
+    chart.hidden = !opening;
+    $('peekBtn').setAttribute('aria-pressed', String(opening));
+  }
+  // Back to the hand just played: its table and chart come up, and the next
+  // button (or a tap on the chart) returns to the hand that was waiting.
+  function goBack() {
+    if (review) { endReview(); return; }
+    if (answered || !prev) return;
+    clearTimeout(timer);
+    review = current; current = prev; answered = true;
+    renderSeats();
+    renderCards();
+    renderChart();
+    $('chart').hidden = false;
+    $('peekBtn').setAttribute('aria-pressed', 'false');
+    $('backBtn').setAttribute('aria-pressed', 'true');
+    showNext();
+  }
+  function endReview() {
+    current = review; review = null; answered = false;
+    render();
+  }
+  // Leaves a chart that is up after an answer or a look back: returns to the
+  // parked hand when reviewing, otherwise deals the next one.
+  function advance() {
+    if (review) endReview();
+    else if (answered) { clearTimeout(timer); deal(); }
+  }
+  function showNext() {
+    var box = $('actions');
+    box.textContent = '';
+    var b = document.createElement('button');
+    b.className = 'act next';
+    b.setAttribute('aria-label', 'Next hand');
+    b.appendChild(spr('next', { x: C('bg') }, '5px'));
+    b.addEventListener('click', advance);
+    box.appendChild(b);
+  }
+
+  // ---------- sheets ----------
+  function openSheet(build) {
+    var body = $('sheetBody');
+    body.textContent = '';
+    build(body);
+    var close = document.createElement('button');
+    close.className = 'close';
+    close.setAttribute('aria-label', 'Close');
+    close.appendChild(spr('fold', { x: C('ink') }, '3px'));
+    close.addEventListener('click', closeSheet);
+    body.appendChild(close);
+    $('sheet').hidden = false;
+  }
+  function closeSheet() { $('sheet').hidden = true; }
+
+  function segRow(label, options) {
+    var row = document.createElement('div'), name = document.createElement('span'), seg = document.createElement('div');
+    row.className = 'row'; seg.className = 'seg';
+    name.textContent = label;
+    row.appendChild(name);
+    options.forEach(function (o) {
+      var b = document.createElement('button');
+      b.id = 'opt-' + label.toLowerCase() + '-' + o.id;
+      b.setAttribute('aria-label', o.aria);
+      b.setAttribute('aria-pressed', String(o.on));
+      if (o.text) b.appendChild(document.createTextNode(o.text));
+      if (o.locked) { b.disabled = true; b.appendChild(spr('lock', { x: C('dim') }, '2px')); }
+      b.addEventListener('click', function () { o.pick(); saveSettings(); });
+      seg.appendChild(b);
+    });
+    row.appendChild(seg);
+    return row;
+  }
+  function saveSettings() {
+    store.set('settings', settings);
+    clearTimeout(timer);
+    prev = null; review = null; // the old hand may not fit the new table
+    openSettings();
+    deal();
+  }
+  function has(patch) { return spotsFor(withSetting(patch)).length > 0; }
+  function anySpot(test) { return SETS.some(function (set) { return set.spots.some(function (sp) { return test(sp, set); }); }); }
+  function openSettings() {
+    openSheet(function (body) {
+      body.appendChild(segRow('SEATS', [6, 8].map(function (n) {
+        return { id: n, text: String(n), aria: n + ' seats', on: settings.seats === n, locked: !has({ seats: n }) && settings.seats !== n,
+          pick: function () { settings.seats = n; } };
+      })));
+      // Stack depth the ranges were solved for. A depth with no data is locked.
+      function hasSet(d, r) { return SETS.some(function (set) { return set.depthBb === d && (set.rake || 'low') === r; }); }
+      body.appendChild(segRow('BB', [100, 200].map(function (d) {
+        return { id: d, text: String(d), aria: d + ' big blinds deep', on: settings.depth === d,
+          locked: !SETS.some(function (set) { return set.depthBb === d; }),
+          pick: function () {
+            settings.depth = d;
+            // Keep the rake choice if this depth has it, otherwise fall back.
+            if (!hasSet(d, settings.rake)) settings.rake = settings.rake === 'low' ? 'high' : 'low';
+          } };
+      })));
+      // Rake the charts were solved for: LOW is the source's "500z" setting,
+      // HIGH is 5% with a 2.5bb cap (small stakes). Locked where no chart set exists.
+      body.appendChild(segRow('RAKE', ['low', 'high'].map(function (r) {
+        return { id: r, text: r.toUpperCase(), aria: r + ' rake charts', on: settings.rake === r,
+          locked: !hasSet(settings.depth, r), pick: function () { settings.rake = r; } };
+      })));
+      // Which decisions get dealt. Any mix, but at least one stays on.
+      body.appendChild(segRow('SPOT', [
+        { id: 'open', text: 'OPEN', aria: 'Open raise', type: 'rfi' },
+        { id: '3bet', text: '3BET', aria: '3-bet, facing an open', type: 'vsopen' },
+        { id: '4bet', text: '4BET', aria: '4-bet, facing a 3-bet', type: 'vs3bet' }
+      ].map(function (m) {
+        var on = settings.modes.indexOf(m.id) >= 0;
+        return { id: m.id, text: m.text, aria: m.aria, on: on,
+          locked: !anySpot(function (sp) { return sp.type === m.type; }),
+          pick: function () {
+            if (!on) settings.modes.push(m.id);
+            else if (settings.modes.length > 1) settings.modes = settings.modes.filter(function (x) { return x !== m.id; });
+          } };
+      })));
+      body.appendChild(segRow('LIMPERS', [
+        { id: 'off', text: 'OFF', aria: 'No limpers', on: !settings.limp, locked: false, pick: function () { settings.limp = false; } },
+        { id: 'on', text: 'ON', aria: 'Limpers in the pot', on: settings.limp,
+          locked: !anySpot(function (sp) { return sp.type === 'limp'; }), pick: function () { settings.limp = true; } }
+      ]));
+      body.appendChild(segRow('ANTE', [
+        { id: 'off', text: 'OFF', aria: 'No ante', on: !settings.ante, locked: false, pick: function () { settings.ante = false; } },
+        { id: 'on', text: 'ON', aria: 'Ante game', on: settings.ante,
+          locked: !anySpot(function (sp, set) { return set.ante; }), pick: function () { settings.ante = true; } }
+      ]));
+    });
+  }
+  // ---------- sizing ----------
+  function fit() {
+    var scene = $('scene'), st = getComputedStyle(scene);
+    var w = scene.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    var h = scene.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+    var u = Math.max(2, Math.floor(Math.min(w / STAGE_W, h / STAGE_H)));
+    document.documentElement.style.setProperty('--u', u + 'px');
+    document.documentElement.style.setProperty('--fs', Math.round(u * 3.4) + 'px');
+  }
+
+  // ---------- boot ----------
+  $('flame').appendChild(spr('flame', { f: '#ff7a3d', y: C('hero') }, '2px'));
+  $('gearBtn').appendChild(spr('gear', { x: C('ink') }, '2px'));
+  $('gearBtn').addEventListener('click', openSettings);
+  $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
+  $('chart').addEventListener('click', function () { if (answered) advance(); else togglePeek(); });
+  $('backBtn').appendChild(spr('back', { x: C('ink') }, U));
+  $('backBtn').addEventListener('click', goBack);
+  $('peekBtn').appendChild(spr('help', { x: C('ink') }, U));
+  $('peekBtn').addEventListener('click', togglePeek);
+  document.addEventListener('keydown', function (e) {
+    if (!$('sheet').hidden) { if (e.key === 'Escape') closeSheet(); return; }
+    var map = { f: 'fold', c: 'call', r: 'raise' }, a = map[e.key.toLowerCase()];
+    if (e.key === '?') togglePeek();
+    else if (a && !answered && current.spot.compiled.actions.indexOf(a) >= 0) answer(a);
+    else if (e.key === 'Backspace' || e.key === 'ArrowLeft') goBack();
+    else if ((e.key === 'Enter' || e.key === ' ') && answered && !$('chart').hidden) { e.preventDefault(); advance(); }
+  });
+  window.addEventListener('resize', fit);
+  fit();
+  drawFelt();
+  deal();
+})();
