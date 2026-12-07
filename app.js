@@ -549,18 +549,24 @@
   }
 
   // ---------- answering ----------
+  // A miss shows the chart, then puts the same hand back until it is played
+  // right. Only the first answer to a hand scores: the replay moves no pip,
+  // streak or miss count.
   function answer(a) {
     if (answered) return;
     answered = true;
     $('peekBtn').setAttribute('aria-pressed', 'false');
     var ok = current.accept.indexOf(a) >= 0;
-    history.push(ok);
-    if (history.length > 60) history.shift();
-    streak = ok ? streak + 1 : 0;
-    if (ok) { if (misses[current.key]) misses[current.key]--; }
-    else misses[current.key] = (misses[current.key] || 0) + 1;
-    store.set('misses', misses);
-    renderBar();
+    if (!current.missed) {
+      history.push(ok);
+      if (history.length > 60) history.shift();
+      streak = ok ? streak + 1 : 0;
+      if (ok) { if (misses[current.key]) misses[current.key]--; }
+      else misses[current.key] = (misses[current.key] || 0) + 1;
+      store.set('misses', misses);
+      renderBar();
+    }
+    if (!ok) current.missed = true;
     var stage = $('stage');
     stage.className = '';
     void stage.offsetWidth; // restart the flash animation
@@ -585,7 +591,7 @@
     if (answered) return;
     var chart = $('chart'), opening = chart.hidden;
     if (opening) {
-      if (!current.peeked) {
+      if (!current.peeked && !current.missed) {
         current.peeked = true;
         misses[current.key] = (misses[current.key] || 0) + 1;
         store.set('misses', misses);
@@ -614,18 +620,21 @@
     current = review; review = null; answered = false;
     render();
   }
-  // Leaves a chart that is up after an answer or a look back: returns to the
-  // parked hand when reviewing, otherwise deals the next one.
+  // Leaves a chart that is up after a miss or a look back: returns to the
+  // parked hand when reviewing, and to the same hand after a miss.
   function advance() {
     if (review) endReview();
-    else if (answered) { clearTimeout(timer); deal(); }
+    else if (answered) {
+      clearTimeout(timer);
+      if (current.missed) { answered = false; render(); } else deal();
+    }
   }
   function showNext() {
     var box = $('actions');
     box.textContent = '';
     var b = document.createElement('button');
     b.className = 'act next';
-    b.setAttribute('aria-label', 'Next hand');
+    b.setAttribute('aria-label', review ? 'Back to your hand' : 'Try this hand again');
     b.appendChild(spr('next', { x: C('bg') }, 'var(--p) * 5'));
     b.addEventListener('click', advance);
     box.appendChild(b);

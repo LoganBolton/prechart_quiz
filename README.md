@@ -51,6 +51,9 @@ is mostly 3-bet or fold.
 A hand the chart plays one way has one right answer. A hand the chart splits
 50/50 accepts either of its two actions.
 
+After a miss the chart comes up, and then the same hand is dealt back until you
+play it right. Only the first answer counts toward the streak.
+
 ## How the charts got into the app
 
 The source is a PDF of coloured grids, not data, so the ranges are read off the
