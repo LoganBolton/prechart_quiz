@@ -247,8 +247,9 @@
   var settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
   var misses = store.get('misses', {});
   var streak = 0, history = [], current = null, answered = false, lastKey = '', timer = 0;
-  // prev: the last hand that was answered. review: the live hand, parked while prev is on screen.
-  var prev = null, review = null;
+  // past: every hand played this session, oldest first. While one of them is
+  // on screen, review holds the live hand and pos is the index into past.
+  var past = [], review = null, pos = 0;
 
   // Compile every spot once.
   SETS.forEach(function (set) {
@@ -285,7 +286,7 @@
     return items[items.length - 1];
   }
   function deal() {
-    if (current && answered) prev = current;
+    if (current && answered) { past.push(current); if (past.length > 500) past.shift(); }
     // Pick the kind of decision first, so each quiz that is switched on comes
     // up equally often however many charts it has.
     var all = spotsFor(settings), kinds = [];
@@ -540,7 +541,7 @@
     $('chart').hidden = true;
     $('peekBtn').setAttribute('aria-pressed', 'false');
     $('backBtn').setAttribute('aria-pressed', 'false');
-    $('backBtn').hidden = !prev; // nothing to go back to on the first hand
+    $('backBtn').hidden = !past.length; // nothing to go back to on the first hand
     $('stage').className = '';
     renderSeats();
     renderCards();
@@ -601,30 +602,38 @@
     chart.hidden = !opening;
     $('peekBtn').setAttribute('aria-pressed', String(opening));
   }
-  // Back to the hand just played: its table and chart come up, and the next
-  // button (or a tap on the chart) returns to the hand that was waiting.
+  // Back through the hands already played, one per press, as far as the
+  // first. Each comes up with its table and chart. The next button (or a tap
+  // on the chart) steps forward again and ends at the hand that was waiting.
   function goBack() {
-    if (review) { endReview(); return; }
-    if (answered || !prev) return;
+    if (review) { if (pos > 0) { pos--; showPast(); } return; }
+    if (answered || !past.length) return;
     clearTimeout(timer);
-    review = current; current = prev; answered = true;
+    review = current; pos = past.length - 1;
+    showPast();
+  }
+  function showPast() {
+    current = past[pos]; answered = true;
+    $('stage').className = '';
     renderSeats();
     renderCards();
     renderChart();
     $('chart').hidden = false;
     $('peekBtn').setAttribute('aria-pressed', 'false');
     $('backBtn').setAttribute('aria-pressed', 'true');
+    $('backBtn').hidden = pos === 0; // the first hand: nothing further back
     showNext();
   }
   function endReview() {
     current = review; review = null; answered = false;
     render();
   }
-  // Leaves a chart that is up after a miss or a look back: returns to the
-  // parked hand when reviewing, and to the same hand after a miss.
+  // Leaves a chart that is up after a miss or a look back: one hand forward
+  // when looking back, and the same hand again after a miss.
   function advance() {
-    if (review) endReview();
-    else if (answered) {
+    if (review) {
+      if (pos < past.length - 1) { pos++; showPast(); } else endReview();
+    } else if (answered) {
       clearTimeout(timer);
       if (current.missed) { answered = false; render(); } else deal();
     }
@@ -634,7 +643,7 @@
     box.textContent = '';
     var b = document.createElement('button');
     b.className = 'act next';
-    b.setAttribute('aria-label', review ? 'Back to your hand' : 'Try this hand again');
+    b.setAttribute('aria-label', review ? 'Forward one hand' : 'Try this hand again');
     b.appendChild(spr('next', { x: C('bg') }, 'var(--p) * 5'));
     b.addEventListener('click', advance);
     box.appendChild(b);
@@ -681,7 +690,7 @@
   function saveSettings() {
     store.set('settings', settings);
     clearTimeout(timer);
-    prev = null; review = null; // the old hand may not fit the new table
+    past = []; review = null; current = null; // old hands may not fit the new table
     openSettings();
     deal();
   }
@@ -780,6 +789,7 @@
     if (e.key === '?') togglePeek();
     else if (a && !answered && current.spot.compiled.actions.indexOf(a) >= 0) answer(a);
     else if (e.key === 'Backspace' || e.key === 'ArrowLeft') goBack();
+    else if (e.key === 'ArrowRight' && review) advance();
     else if ((e.key === 'Enter' || e.key === ' ') && answered && !$('chart').hidden) { e.preventDefault(); advance(); }
   });
   window.addEventListener('resize', fit);
