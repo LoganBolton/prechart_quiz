@@ -540,7 +540,7 @@
     $('chart').hidden = true;
     $('peekBtn').setAttribute('aria-pressed', 'false');
     $('backBtn').setAttribute('aria-pressed', 'false');
-    $('backBtn').disabled = !prev;
+    $('backBtn').hidden = !prev; // nothing to go back to on the first hand
     $('stage').className = '';
     renderSeats();
     renderCards();
@@ -710,16 +710,20 @@
             else if (settings.modes.length > 1) settings.modes = settings.modes.filter(function (x) { return x !== m.id; });
           } };
       })));
-      body.appendChild(segRow('LIMPERS', [
-        { id: 'off', text: 'OFF', aria: 'No limpers', on: !settings.limp, locked: false, pick: function () { settings.limp = false; } },
-        { id: 'on', text: 'ON', aria: 'Limpers in the pot', on: settings.limp,
-          locked: !anySpot(function (sp) { return sp.type === 'limp'; }), pick: function () { settings.limp = true; } }
-      ]));
-      body.appendChild(segRow('ANTE', [
-        { id: 'off', text: 'OFF', aria: 'No ante', on: !settings.ante, locked: false, pick: function () { settings.ante = false; } },
-        { id: 'on', text: 'ON', aria: 'Ante game', on: settings.ante,
-          locked: !anySpot(function (sp, set) { return set.ante; }), pick: function () { settings.ante = true; } }
-      ]));
+      // Limped pots and ante games have no charts yet, so their rows stay
+      // hidden until a set that covers them is added to ranges.js.
+      if (anySpot(function (sp) { return sp.type === 'limp'; })) {
+        body.appendChild(segRow('LIMPERS', [
+          { id: 'off', text: 'OFF', aria: 'No limpers', on: !settings.limp, locked: false, pick: function () { settings.limp = false; } },
+          { id: 'on', text: 'ON', aria: 'Limpers in the pot', on: settings.limp, locked: false, pick: function () { settings.limp = true; } }
+        ]));
+      }
+      if (anySpot(function (sp, set) { return set.ante; })) {
+        body.appendChild(segRow('ANTE', [
+          { id: 'off', text: 'OFF', aria: 'No ante', on: !settings.ante, locked: false, pick: function () { settings.ante = false; } },
+          { id: 'on', text: 'ON', aria: 'Ante game', on: settings.ante, locked: false, pick: function () { settings.ante = true; } }
+        ]));
+      }
     });
   }
   // ---------- sizing ----------

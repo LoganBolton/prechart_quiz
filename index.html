@@ -84,7 +84,6 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
   box-shadow: 0 calc(var(--u) * -1) 0 var(--line), 0 var(--u) 0 var(--line), calc(var(--u) * -1) 0 0 var(--line), var(--u) 0 0 var(--line); }
 .side[aria-pressed="true"] { opacity: 1; box-shadow: 0 calc(var(--u) * -1) 0 var(--hero), 0 var(--u) 0 var(--hero), calc(var(--u) * -1) 0 0 var(--hero), var(--u) 0 0 var(--hero); }
 .side:active { transform: translateY(var(--u)); }
-.side:disabled { opacity: .2; cursor: default; }
 #backBtn { left: calc(var(--u) * 9); }
 #peekBtn { left: calc(var(--u) * 94); }
 .card b { font-weight: 400; font-size: calc(var(--u) * 9); line-height: 1; }
@@ -142,7 +141,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 @media (hover: hover) {
   .act:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-2px); }
   .act:active:not(:disabled) { transform: translateY(6px); }
-  .side:hover:not(:disabled) { opacity: 1; }
+  .side:hover { opacity: 1; }
   .icon-btn:hover { box-shadow: 0 -4px 0 var(--dim), 0 4px 0 var(--dim), -4px 0 0 var(--dim), 4px 0 0 var(--dim); }
   .seg button:hover:not(:disabled):not([aria-pressed="true"]) { color: var(--ink);
     box-shadow: 0 -4px 0 var(--dim), 0 4px 0 var(--dim), -4px 0 0 var(--dim), 4px 0 0 var(--dim); }

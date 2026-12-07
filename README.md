@@ -116,6 +116,6 @@ As an outside check, the 200bb opening percentages are in line with ThinkGTO's
   rake generally means slightly tighter opens and fewer flat calls.
 - **8 seats.** The source is 6-max only. At 8 seats the quiz reuses the same six
   seats (LJ through BB) and never deals you UTG or UTG+1.
-- **Limped pots.** No charts yet, so the LIMPERS option is locked. The two 100bb
+- **Limped pots.** No charts yet, so the LIMPERS option is hidden. The two 100bb
   PDFs do include one "BB vs SB limp" chart, which the quiz does not use yet.
-- **Ante games.** No charts yet, so the ANTE option is locked.
+- **Ante games.** No charts yet, so the ANTE option is hidden.
