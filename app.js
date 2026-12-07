@@ -666,7 +666,12 @@
       b.setAttribute('aria-label', o.aria);
       b.setAttribute('aria-pressed', String(o.on));
       if (o.text) b.appendChild(document.createTextNode(o.text));
-      if (o.locked) { b.disabled = true; b.appendChild(spr('lock', { x: C('dim') }, 'var(--p) * 2')); }
+      if (o.locked) {
+        b.disabled = true;
+        b.dataset.tip = 'Not available for this configuration'; // shown on hover by index.html
+        b.setAttribute('aria-label', o.aria + ', not available for this configuration');
+        b.appendChild(spr('lock', { x: C('dim') }, 'var(--p) * 2'));
+      }
       b.addEventListener('click', function () { o.pick(); saveSettings(); });
       seg.appendChild(b);
     });
