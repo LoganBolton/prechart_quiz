@@ -251,7 +251,7 @@
   var misses = store.get('misses', {});
   var streak = 0, history = [], current = null, answered = false, lastKey = '', timer = 0;
   // past: every hand played this session, oldest first. While one of them is
-  // on screen, review holds the live hand and pos is the index into past.
+  // back on the table, review holds the live hand and pos is the index into past.
   var past = [], review = null, pos = 0;
 
   // Compile every spot once.
@@ -548,8 +548,8 @@
   function render() {
     $('chart').hidden = true;
     $('peekBtn').setAttribute('aria-pressed', 'false');
-    $('backBtn').setAttribute('aria-pressed', 'false');
-    $('backBtn').hidden = !past.length; // nothing to go back to on the first hand
+    $('backBtn').setAttribute('aria-pressed', String(!!review));
+    $('backBtn').hidden = review ? pos === 0 : !past.length; // nothing further back than the first hand
     $('stage').className = '';
     renderSeats();
     renderCards();
@@ -559,14 +559,14 @@
 
   // ---------- answering ----------
   // A miss shows the chart, then puts the same hand back until it is played
-  // right. Only the first answer to a hand scores: the replay moves no pip,
-  // streak or miss count.
+  // right. Only the first answer to a hand scores: a replay, or a hand gone
+  // back to, moves no pip, streak or miss count.
   function answer(a) {
     if (answered) return;
     answered = true;
     $('peekBtn').setAttribute('aria-pressed', 'false');
     var ok = current.accept.indexOf(a) >= 0;
-    if (!current.missed) {
+    if (!review && !current.missed) {
       history.push(ok);
       if (history.length > 60) history.shift();
       streak = ok ? streak + 1 : 0;
@@ -575,7 +575,7 @@
       store.set('misses', misses);
       renderBar();
     }
-    if (!ok) current.missed = true;
+    if (!ok && !review) current.missed = true;
     var stage = $('stage');
     stage.className = '';
     void stage.offsetWidth; // restart the flash animation
@@ -586,7 +586,7 @@
     });
     clearTimeout(timer);
     if (ok) {
-      timer = setTimeout(deal, 550);
+      timer = setTimeout(review ? forward : deal, 550);
     } else {
       renderChart();
       $('chart').hidden = false;
@@ -600,7 +600,7 @@
     if (answered) return;
     var chart = $('chart'), opening = chart.hidden;
     if (opening) {
-      if (!current.peeked && !current.missed) {
+      if (!review && !current.peeked && !current.missed) {
         current.peeked = true;
         misses[current.key] = (misses[current.key] || 0) + 1;
         store.set('misses', misses);
@@ -611,47 +611,37 @@
     $('peekBtn').setAttribute('aria-pressed', String(opening));
   }
   // Back through the hands already played, one per press, as far as the
-  // first. Each comes up with its table and chart. The next button (or a tap
-  // on the chart) steps forward again and ends at the hand that was waiting.
+  // first. Each is dealt again as it was, to be played like any other hand;
+  // getting it right moves on to the one after it, and in the end to the hand
+  // that was waiting.
   function goBack() {
-    if (review) { if (pos > 0) { pos--; showPast(); } return; }
+    if (review) { if (pos > 0) { clearTimeout(timer); pos--; showPast(); } return; }
     if (answered || !past.length) return;
-    clearTimeout(timer);
     review = current; pos = past.length - 1;
     showPast();
   }
   function showPast() {
-    current = past[pos]; answered = true;
-    $('stage').className = '';
-    renderSeats();
-    renderCards();
-    renderChart();
-    $('chart').hidden = false;
-    $('peekBtn').setAttribute('aria-pressed', 'false');
-    $('backBtn').setAttribute('aria-pressed', 'true');
-    $('backBtn').hidden = pos === 0; // the first hand: nothing further back
-    showNext();
-  }
-  function endReview() {
-    current = review; review = null; answered = false;
+    current = past[pos]; answered = false;
     render();
   }
-  // Leaves a chart that is up after a miss or a look back: one hand forward
-  // when looking back, and the same hand again after a miss.
+  function forward() {
+    if (!review) return;
+    clearTimeout(timer);
+    if (pos < past.length - 1) { pos++; showPast(); }
+    else { current = review; review = null; answered = false; render(); }
+  }
+  // Leaves the chart that is up after a miss: the same hand again.
   function advance() {
-    if (review) {
-      if (pos < past.length - 1) { pos++; showPast(); } else endReview();
-    } else if (answered) {
-      clearTimeout(timer);
-      if (current.missed) { answered = false; render(); } else deal();
-    }
+    if (!answered || $('chart').hidden) return;
+    clearTimeout(timer);
+    if (review || current.missed) { answered = false; render(); } else deal();
   }
   function showNext() {
     var box = $('actions');
     box.textContent = '';
     var b = document.createElement('button');
     b.className = 'act next';
-    b.setAttribute('aria-label', review ? 'Forward one hand' : 'Try this hand again');
+    b.setAttribute('aria-label', 'Try this hand again');
     b.appendChild(spr('next', { x: C('bg') }, 'var(--p) * 5'));
     b.addEventListener('click', advance);
     box.appendChild(b);
@@ -800,7 +790,7 @@
     if (e.key === '?') togglePeek();
     else if (a && !answered && current.spot.compiled.actions.indexOf(a) >= 0) answer(a);
     else if (e.key === 'Backspace' || e.key === 'ArrowLeft') goBack();
-    else if (e.key === 'ArrowRight' && review) advance();
+    else if (e.key === 'ArrowRight') forward();
     else if ((e.key === 'Enter' || e.key === ' ') && answered && !$('chart').hidden) { e.preventDefault(); advance(); }
   });
   window.addEventListener('resize', fit);
