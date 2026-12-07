@@ -736,39 +736,27 @@
     });
   }
   // ---------- sizing ----------
-  // Two layouts, each described by the room it needs around the stage: a
-  // fixed part in --p units and a part in --u units. These mirror the
-  // paddings and sizes in index.html.
-  //   tall  status strip (60) above, action buttons (116) below
-  //   wide  status strip and buttons in a 180 column to the right, with room
-  //         under the stage for the right / wrong frame
-  var LAYOUT = {
-    tall: { w: [16, STAGE_W], h: [184, STAGE_H] },
-    wide: { w: [196, STAGE_W], h: [24, STAGE_H + 5] }
-  };
-  // Biggest stage pixel that fits a layout. Sizes go up in whole device
-  // pixels, not whole CSS pixels, so the art stays sharp on a high-density
-  // screen and still gets steps like 4.5. --p follows at a third of --u, the
-  // proportion a phone has, and gives way before the stage does.
-  function biggest(l, w, h) {
-    var dpr = window.devicePixelRatio || 1;
-    for (var n = Math.floor(Math.min(w / l.w[1], h / l.h[1]) * dpr); n >= 2 * dpr; n--) {
-      var u = n / dpr;
-      for (var m = Math.max(dpr, Math.floor(u / 3 * dpr)); m >= dpr; m--) {
-        var p = m / dpr;
-        if (l.w[0] * p + l.w[1] * u <= w && l.h[0] * p + l.h[1] * u <= h) return { u: u, p: p };
+  // The page is one column: status strip (60 tall), stage, action buttons
+  // (116), with 8 of padding around the stage. Those are --p units and mirror
+  // index.html. This picks the biggest stage pixel that fits the window.
+  // Sizes go up in whole device pixels, not whole CSS pixels, so the art stays
+  // sharp on a high-density screen and still gets steps like 4.5. --p keeps
+  // the phone's proportion to --u (a third), and may drop to a quarter where
+  // that buys a bigger table.
+  var CHROME_W = 16, CHROME_H = 184;
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight, dpr = window.devicePixelRatio || 1;
+    var u = 2, p = 1;
+    search: for (var n = Math.floor(Math.min(w / STAGE_W, h / STAGE_H) * dpr); n >= 2 * dpr; n--) {
+      var hi = Math.max(dpr, Math.floor(n / 3)), lo = Math.min(hi, Math.max(dpr, Math.ceil(n / 4)));
+      for (var m = hi; m >= lo; m--) {
+        if (CHROME_W * m + STAGE_W * n <= w * dpr && CHROME_H * m + STAGE_H * n <= h * dpr) { u = n / dpr; p = m / dpr; break search; }
       }
     }
-    return null;
-  }
-  function fit() {
-    var w = window.innerWidth, h = window.innerHeight;
-    var tall = biggest(LAYOUT.tall, w, h) || { u: 2, p: 1 }, wide = biggest(LAYOUT.wide, w, h);
-    var useWide = !!wide && wide.u > tall.u, s = useWide ? wide : tall, root = document.documentElement.style;
-    document.body.classList.toggle('wide', useWide);
-    root.setProperty('--u', s.u + 'px');
-    root.setProperty('--p', s.p + 'px');
-    root.setProperty('--fs', Math.round(s.u * 3.4) + 'px');
+    var root = document.documentElement.style;
+    root.setProperty('--u', u + 'px');
+    root.setProperty('--p', p + 'px');
+    root.setProperty('--fs', Math.round(u * 3.4) + 'px');
   }
 
   // ---------- boot ----------

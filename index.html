@@ -12,8 +12,9 @@
      horizontal table with labelled seats in the middle, hero cards under it,
      action buttons under the thumb. Everything on the stage is sized in --u,
      one logical pixel of the 118x138 felt canvas. Everything around it (status
-     strip, action buttons, settings) is sized in --p, which is 1px on a phone
-     and grows on a big screen. app.js sets both to fit the window. */
+     strip, action buttons, settings) is sized in --p, which is 1px on a phone.
+     app.js grows both together to fit the window, so a big screen shows the
+     phone layout scaled up. */
   --bg: #0d1220;
   --panel: #151c30;
   --line: #2c3859;
@@ -141,22 +142,6 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
   box-shadow: 0 calc(var(--b) * -1) 0 var(--ink), 0 var(--b) 0 var(--ink), calc(var(--b) * -1) 0 0 var(--ink), var(--b) 0 0 var(--ink); }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
 .close { align-self: stretch; height: calc(var(--p) * 52); display: grid; place-items: center; background: var(--line); }
-
-/* wide layout, for a window that is wider than it is tall: the table takes
-   the full height and the status strip and action buttons sit in a column to
-   its right. app.js adds the class when this gives a bigger table. */
-body.wide { display: grid; place-content: center; }
-body.wide #app { height: auto; max-width: none; margin: 0; display: grid;
-  grid-template-columns: auto calc(var(--p) * 180); grid-template-rows: auto 1fr;
-  grid-template-areas: "scene bar" "scene actions"; }
-body.wide #scene { grid-area: scene; padding: calc(var(--p) * 12) calc(var(--p) * 8) calc(var(--u) * 5 + var(--p) * 12); }
-body.wide .bar { grid-area: bar; flex-wrap: wrap; justify-content: space-between; row-gap: calc(var(--p) * 20); padding: calc(var(--p) * 16) calc(var(--p) * 20) 0; }
-body.wide .streak { min-width: 0; }
-body.wide #pips { order: 3; flex: 0 0 100%; }
-body.wide #actions { grid-area: actions; flex-direction: column; justify-content: center; gap: calc(var(--p) * 28); padding: calc(var(--p) * 12) calc(var(--p) * 20) calc(var(--p) * 24); }
-body.wide .act { flex: none; }
-body.wide #sheet { align-items: center; }
-body.wide .sheet-body { box-shadow: 0 calc(var(--b) * -1) 0 var(--line), 0 var(--b) 0 var(--line), calc(var(--b) * -1) 0 0 var(--line), var(--b) 0 0 var(--line); }
 
 /* hover, for mouse and trackpad only so nothing sticks after a tap */
 @media (hover: hover) {
