@@ -6,8 +6,8 @@
 <title>Preflop Edge Trainer</title>
 <meta name="description" content="A preflop quiz for 6-max cash games that only deals the close hands.">
 <meta name="theme-color" content="#0d1220">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <!-- Link preview (iMessage, Discord, Slack...). The image URL has to be absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Preflop Trainer">
@@ -120,6 +120,12 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 #chart { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 101); background: var(--panel);
   box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 2); }
+/* The chart with a label down each side: hands below the diagonal are
+   offsuit, hands above it are suited. */
+#gridRow { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.axis { writing-mode: vertical-rl; margin-top: calc(var(--u) * 6.5); font-size: calc(var(--u) * 2.4);
+  text-transform: uppercase; color: var(--dim); }
+.axis:first-child { transform: rotate(180deg); }
 #grid { display: grid; grid-template-columns: repeat(14, calc(var(--u) * 6.5)); grid-auto-rows: calc(var(--u) * 6.5); }
 #grid span { display: grid; place-items: center; font-size: calc(var(--u) * 2.4); color: var(--dim); }
 #grid i { border: 1px solid var(--panel); background: #202a49; }
@@ -200,7 +206,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
       <button id="backBtn" class="side" aria-label="Previous hand" aria-pressed="false"></button>
       <button id="peekBtn" class="side" aria-label="Show chart" aria-pressed="false"></button>
       <div id="chart" hidden>
-        <div id="grid" aria-hidden="true"></div>
+        <div id="gridRow" aria-hidden="true"><span class="axis">offsuit</span><div id="grid"></div><span class="axis">suited</span></div>
         <div id="legend" aria-hidden="true"></div>
       </div>
     </div>
