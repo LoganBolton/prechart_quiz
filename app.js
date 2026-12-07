@@ -202,7 +202,7 @@
 
   // Builds a sprite as an inline SVG, one square per cell (runs of one colour
   // in a row are merged). `size` is a CSS length for one cell, so stage
-  // sprites pass "var(--u)" and UI sprites pass "4px". Each sprite and
+  // sprites pass "var(--u)" and UI sprites pass "var(--p) * 4". Each sprite and
   // palette is built once and cloned after that; a canvas per sprite would
   // run the browser out of canvas memory over a long session.
   var SVG = 'http://www.w3.org/2000/svg', sprCache = {};
@@ -477,7 +477,7 @@
     b.className = 'act ' + a;
     b.dataset.a = a;
     b.setAttribute('aria-label', (a === 'raise' && RAISE_LABEL[spot.type]) || LABEL[a]);
-    b.appendChild(spr(icon(a, spot), { x: C('bg') }, '5px'));
+    b.appendChild(spr(icon(a, spot), { x: C('bg') }, 'var(--p) * 5'));
     b.addEventListener('click', function () { answer(a); });
     return b;
   }
@@ -626,7 +626,7 @@
     var b = document.createElement('button');
     b.className = 'act next';
     b.setAttribute('aria-label', 'Next hand');
-    b.appendChild(spr('next', { x: C('bg') }, '5px'));
+    b.appendChild(spr('next', { x: C('bg') }, 'var(--p) * 5'));
     b.addEventListener('click', advance);
     box.appendChild(b);
   }
@@ -639,7 +639,7 @@
     var close = document.createElement('button');
     close.className = 'close';
     close.setAttribute('aria-label', 'Close');
-    close.appendChild(spr('fold', { x: C('ink') }, '3px'));
+    close.appendChild(spr('fold', { x: C('ink') }, 'var(--p) * 3'));
     close.addEventListener('click', closeSheet);
     body.appendChild(close);
     $('sheet').hidden = false;
@@ -657,7 +657,7 @@
       b.setAttribute('aria-label', o.aria);
       b.setAttribute('aria-pressed', String(o.on));
       if (o.text) b.appendChild(document.createTextNode(o.text));
-      if (o.locked) { b.disabled = true; b.appendChild(spr('lock', { x: C('dim') }, '2px')); }
+      if (o.locked) { b.disabled = true; b.appendChild(spr('lock', { x: C('dim') }, 'var(--p) * 2')); }
       b.addEventListener('click', function () { o.pick(); saveSettings(); });
       seg.appendChild(b);
     });
@@ -727,18 +727,44 @@
     });
   }
   // ---------- sizing ----------
+  // Two layouts, each described by the room it needs around the stage: a
+  // fixed part in --p units and a part in --u units. These mirror the
+  // paddings and sizes in index.html.
+  //   tall  status strip (60) above, action buttons (116) below
+  //   wide  status strip and buttons in a 180 column to the right, with room
+  //         under the stage for the right / wrong frame
+  var LAYOUT = {
+    tall: { w: [16, STAGE_W], h: [184, STAGE_H] },
+    wide: { w: [196, STAGE_W], h: [24, STAGE_H + 5] }
+  };
+  // Biggest stage pixel that fits a layout. Sizes go up in whole device
+  // pixels, not whole CSS pixels, so the art stays sharp on a high-density
+  // screen and still gets steps like 4.5. --p follows at a third of --u, the
+  // proportion a phone has, and gives way before the stage does.
+  function biggest(l, w, h) {
+    var dpr = window.devicePixelRatio || 1;
+    for (var n = Math.floor(Math.min(w / l.w[1], h / l.h[1]) * dpr); n >= 2 * dpr; n--) {
+      var u = n / dpr;
+      for (var m = Math.max(dpr, Math.floor(u / 3 * dpr)); m >= dpr; m--) {
+        var p = m / dpr;
+        if (l.w[0] * p + l.w[1] * u <= w && l.h[0] * p + l.h[1] * u <= h) return { u: u, p: p };
+      }
+    }
+    return null;
+  }
   function fit() {
-    var scene = $('scene'), st = getComputedStyle(scene);
-    var w = scene.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
-    var h = scene.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
-    var u = Math.max(2, Math.floor(Math.min(w / STAGE_W, h / STAGE_H)));
-    document.documentElement.style.setProperty('--u', u + 'px');
-    document.documentElement.style.setProperty('--fs', Math.round(u * 3.4) + 'px');
+    var w = window.innerWidth, h = window.innerHeight;
+    var tall = biggest(LAYOUT.tall, w, h) || { u: 2, p: 1 }, wide = biggest(LAYOUT.wide, w, h);
+    var useWide = !!wide && wide.u > tall.u, s = useWide ? wide : tall, root = document.documentElement.style;
+    document.body.classList.toggle('wide', useWide);
+    root.setProperty('--u', s.u + 'px');
+    root.setProperty('--p', s.p + 'px');
+    root.setProperty('--fs', Math.round(s.u * 3.4) + 'px');
   }
 
   // ---------- boot ----------
-  $('flame').appendChild(spr('flame', { f: '#ff7a3d', y: C('hero') }, '2px'));
-  $('gearBtn').appendChild(spr('gear', { x: C('ink') }, '2px'));
+  $('flame').appendChild(spr('flame', { f: '#ff7a3d', y: C('hero') }, 'var(--p) * 2'));
+  $('gearBtn').appendChild(spr('gear', { x: C('ink') }, 'var(--p) * 2'));
   $('gearBtn').addEventListener('click', openSettings);
   $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
   $('chart').addEventListener('click', function () { if (answered) advance(); else togglePeek(); });

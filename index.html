@@ -11,7 +11,9 @@
   /* One dark pixel world, no light theme. Layout: status strip on top, a
      horizontal table with labelled seats in the middle, hero cards under it,
      action buttons under the thumb. Everything on the stage is sized in --u,
-     one logical pixel of the 118x138 felt canvas. */
+     one logical pixel of the 118x138 felt canvas. Everything around it (status
+     strip, action buttons, settings) is sized in --p, which is 1px on a phone
+     and grows on a big screen. app.js sets both to fit the window. */
   --bg: #0d1220;
   --panel: #151c30;
   --line: #2c3859;
@@ -23,6 +25,8 @@
   --hero: #ffd23f;
   --font: "Press Start 2P", ui-monospace, Menlo, Consolas, monospace;
   --u: 3px;
+  --p: 1px;
+  --b: calc(var(--p) * 4);
   --fs: 10px;
   color-scheme: dark;
 }
@@ -43,21 +47,22 @@ body {
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; outline: none; }
 button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 
-#app { height: 100%; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; }
+#app { height: 100%; display: flex; flex-direction: column; margin: 0 auto;
+  max-width: max(560px, calc(var(--u) * 118 + var(--p) * 16)); }
 
 /* status strip */
-.bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px 8px; }
-.streak { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 64px; }
-#pips { flex: 1; display: flex; gap: 4px; justify-content: center; }
-#pips i { width: 8px; height: 8px; background: var(--line); }
+.bar { display: flex; align-items: center; gap: calc(var(--p) * 12); padding: calc(var(--p) * 12) calc(var(--p) * 16) calc(var(--p) * 8); }
+.streak { display: flex; align-items: center; gap: calc(var(--p) * 8); font-size: calc(var(--p) * 14); min-width: calc(var(--p) * 64); }
+#pips { flex: 1; display: flex; gap: calc(var(--p) * 4); justify-content: center; }
+#pips i { width: calc(var(--p) * 8); height: calc(var(--p) * 8); background: var(--line); }
 #pips i.ok { background: var(--call); }
 #pips i.bad { background: var(--raise); }
-.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; background: var(--panel);
-  box-shadow: 0 -4px 0 var(--line), 0 4px 0 var(--line), -4px 0 0 var(--line), 4px 0 0 var(--line); }
-.icon-btn:active { transform: translateY(2px); }
+.icon-btn { width: calc(var(--p) * 40); height: calc(var(--p) * 40); display: grid; place-items: center; background: var(--panel);
+  box-shadow: 0 calc(var(--b) * -1) 0 var(--line), 0 var(--b) 0 var(--line), calc(var(--b) * -1) 0 0 var(--line), var(--b) 0 0 var(--line); }
+.icon-btn:active { transform: translateY(calc(var(--p) * 2)); }
 
 /* table stage */
-#scene { flex: 1; min-height: 0; display: grid; place-items: center; padding: 4px 8px; }
+#scene { flex: 1; min-height: 0; display: grid; place-items: center; padding: calc(var(--p) * 4) calc(var(--p) * 8); }
 #stage { position: relative; width: calc(var(--u) * 118); height: calc(var(--u) * 138); }
 #felt { position: absolute; inset: 0; width: 100%; height: 100%; }
 #seats > * { position: absolute; }
@@ -114,10 +119,10 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 #legend i.call { background: var(--call); }
 
 /* action buttons */
-#actions { display: flex; gap: 16px; padding: 12px 20px 20px; }
-.act { flex: 1; height: 84px; display: grid; place-items: center; background: var(--c); color: var(--bg);
-  box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink), 0 12px 0 #05070d; }
-.act:active { transform: translateY(6px); box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink), 0 6px 0 #05070d; }
+#actions { display: flex; gap: calc(var(--p) * 16); padding: calc(var(--p) * 12) calc(var(--p) * 20) calc(var(--p) * 20); }
+.act { flex: 1; height: calc(var(--p) * 84); display: grid; place-items: center; background: var(--c); color: var(--bg);
+  box-shadow: 0 calc(var(--b) * -1) 0 var(--ink), 0 var(--b) 0 var(--ink), calc(var(--b) * -1) 0 0 var(--ink), var(--b) 0 0 var(--ink), 0 calc(var(--p) * 12) 0 #05070d; }
+.act:active { transform: translateY(calc(var(--p) * 6)); box-shadow: 0 calc(var(--b) * -1) 0 var(--ink), 0 var(--b) 0 var(--ink), calc(var(--b) * -1) 0 0 var(--ink), var(--b) 0 0 var(--ink), 0 calc(var(--p) * 6) 0 #05070d; }
 .act.fold { --c: var(--fold); } .act.call { --c: var(--call); } .act.raise { --c: var(--raise); } .act.next { --c: var(--hero); }
 .act.right { animation: blink-btn .5s steps(2) 3; }
 .act.dim { opacity: .3; }
@@ -125,26 +130,42 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 
 /* settings sheet */
 #sheet { position: fixed; inset: 0; background: rgba(5, 7, 13, .78); display: flex; align-items: flex-end; justify-content: center; z-index: 5; }
-.sheet-body { width: 100%; max-width: 560px; background: var(--panel); padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 20px;
-  box-shadow: 0 -4px 0 var(--line); max-height: 90%; overflow-y: auto; }
-.row { display: flex; align-items: center; gap: 12px; }
-.row > span { width: 96px; font-size: 13px; color: var(--dim); }
-.seg { flex: 1; display: flex; gap: 12px; }
-.seg button { flex: 1; height: 52px; display: grid; place-items: center; grid-auto-flow: column; gap: 8px; font-size: 14px; background: var(--bg); color: var(--dim);
-  box-shadow: 0 -4px 0 var(--line), 0 4px 0 var(--line), -4px 0 0 var(--line), 4px 0 0 var(--line); }
+.sheet-body { width: 100%; max-width: calc(var(--p) * 560); background: var(--panel); padding: calc(var(--p) * 24) calc(var(--p) * 20) calc(var(--p) * 28); display: flex; flex-direction: column; gap: calc(var(--p) * 20);
+  box-shadow: 0 calc(var(--b) * -1) 0 var(--line); max-height: 90%; overflow-y: auto; }
+.row { display: flex; align-items: center; gap: calc(var(--p) * 12); }
+.row > span { width: calc(var(--p) * 96); font-size: calc(var(--p) * 13); color: var(--dim); }
+.seg { flex: 1; display: flex; gap: calc(var(--p) * 12); }
+.seg button { flex: 1; height: calc(var(--p) * 52); display: grid; place-items: center; grid-auto-flow: column; gap: calc(var(--p) * 8); font-size: calc(var(--p) * 14); background: var(--bg); color: var(--dim);
+  box-shadow: 0 calc(var(--b) * -1) 0 var(--line), 0 var(--b) 0 var(--line), calc(var(--b) * -1) 0 0 var(--line), var(--b) 0 0 var(--line); }
 .seg button[aria-pressed="true"] { color: var(--bg); background: var(--hero);
-  box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink); }
+  box-shadow: 0 calc(var(--b) * -1) 0 var(--ink), 0 var(--b) 0 var(--ink), calc(var(--b) * -1) 0 0 var(--ink), var(--b) 0 0 var(--ink); }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
-.close { align-self: stretch; height: 52px; display: grid; place-items: center; background: var(--line); }
+.close { align-self: stretch; height: calc(var(--p) * 52); display: grid; place-items: center; background: var(--line); }
+
+/* wide layout, for a window that is wider than it is tall: the table takes
+   the full height and the status strip and action buttons sit in a column to
+   its right. app.js adds the class when this gives a bigger table. */
+body.wide { display: grid; place-content: center; }
+body.wide #app { height: auto; max-width: none; margin: 0; display: grid;
+  grid-template-columns: auto calc(var(--p) * 180); grid-template-rows: auto 1fr;
+  grid-template-areas: "scene bar" "scene actions"; }
+body.wide #scene { grid-area: scene; padding: calc(var(--p) * 12) calc(var(--p) * 8) calc(var(--u) * 5 + var(--p) * 12); }
+body.wide .bar { grid-area: bar; flex-wrap: wrap; justify-content: space-between; row-gap: calc(var(--p) * 20); padding: calc(var(--p) * 16) calc(var(--p) * 20) 0; }
+body.wide .streak { min-width: 0; }
+body.wide #pips { order: 3; flex: 0 0 100%; }
+body.wide #actions { grid-area: actions; flex-direction: column; justify-content: center; gap: calc(var(--p) * 28); padding: calc(var(--p) * 12) calc(var(--p) * 20) calc(var(--p) * 24); }
+body.wide .act { flex: none; }
+body.wide #sheet { align-items: center; }
+body.wide .sheet-body { box-shadow: 0 calc(var(--b) * -1) 0 var(--line), 0 var(--b) 0 var(--line), calc(var(--b) * -1) 0 0 var(--line), var(--b) 0 0 var(--line); }
 
 /* hover, for mouse and trackpad only so nothing sticks after a tap */
 @media (hover: hover) {
-  .act:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-2px); }
-  .act:active:not(:disabled) { transform: translateY(6px); }
+  .act:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(calc(var(--p) * -2)); }
+  .act:active:not(:disabled) { transform: translateY(calc(var(--p) * 6)); }
   .side:hover { opacity: 1; }
-  .icon-btn:hover { box-shadow: 0 -4px 0 var(--dim), 0 4px 0 var(--dim), -4px 0 0 var(--dim), 4px 0 0 var(--dim); }
+  .icon-btn:hover { box-shadow: 0 calc(var(--b) * -1) 0 var(--dim), 0 var(--b) 0 var(--dim), calc(var(--b) * -1) 0 0 var(--dim), var(--b) 0 0 var(--dim); }
   .seg button:hover:not(:disabled):not([aria-pressed="true"]) { color: var(--ink);
-    box-shadow: 0 -4px 0 var(--dim), 0 4px 0 var(--dim), -4px 0 0 var(--dim), 4px 0 0 var(--dim); }
+    box-shadow: 0 calc(var(--b) * -1) 0 var(--dim), 0 var(--b) 0 var(--dim), calc(var(--b) * -1) 0 0 var(--dim), var(--b) 0 0 var(--dim); }
   .close:hover { background: var(--dim); }
   #chart { cursor: pointer; }
 }
