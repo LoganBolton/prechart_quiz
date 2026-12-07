@@ -1,4 +1,4 @@
-# Preflop Edge Trainer
+# Preflop Trainer
 
 A small preflop quiz for 6-max no-limit hold'em cash games. It only deals the
 close hands, the ones on or right next to a line in the chart, so you never get
