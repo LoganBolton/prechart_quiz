@@ -120,13 +120,16 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 #chart { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 101); background: var(--panel);
   box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 2); }
-/* The chart with a label down each side: hands below the diagonal are
-   offsuit, hands above it are suited. */
-#gridRow { display: flex; align-items: center; gap: calc(var(--u) * 2); }
-.axis { writing-mode: vertical-rl; margin-top: calc(var(--u) * 6.5); font-size: calc(var(--u) * 2.4);
-  text-transform: uppercase; color: var(--dim); }
-.axis:first-child { transform: rotate(180deg); }
-#grid { display: grid; grid-template-columns: repeat(14, calc(var(--u) * 6.5)); grid-auto-rows: calc(var(--u) * 6.5); }
+/* The chart with a label on two sides: hands above the diagonal are suited
+   (the label along the top), hands below it offsuit (the label down the left).
+   The right padding matches the left label so the grid stays centred. */
+#gridRow { --cell: calc(var(--u) * 6.25); --label: calc(var(--u) * 3);
+  display: grid; grid-template-columns: var(--label) auto; gap: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  place-items: center; padding-right: calc(var(--label) + var(--u) * 2); }
+.axis { font-size: var(--label); line-height: 1; text-transform: uppercase; color: var(--dim); }
+.axis.top { grid-column: 2; padding-left: var(--cell); }
+.axis.left { writing-mode: vertical-rl; transform: rotate(180deg); padding-bottom: var(--cell); }
+#grid { display: grid; grid-template-columns: repeat(14, var(--cell)); grid-auto-rows: var(--cell); }
 #grid span { display: grid; place-items: center; font-size: calc(var(--u) * 2.4); color: var(--dim); }
 #grid i { border: 1px solid var(--panel); background: #202a49; }
 #grid i.raise { background: var(--raise); }
@@ -206,7 +209,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
       <button id="backBtn" class="side" aria-label="Previous hand" aria-pressed="false"></button>
       <button id="peekBtn" class="side" aria-label="Show chart" aria-pressed="false"></button>
       <div id="chart" hidden>
-        <div id="gridRow" aria-hidden="true"><span class="axis">offsuit</span><div id="grid"></div><span class="axis">suited</span></div>
+        <div id="gridRow" aria-hidden="true"><span class="axis top">suited</span><span class="axis left">offsuit</span><div id="grid"></div></div>
         <div id="legend" aria-hidden="true"></div>
       </div>
     </div>
