@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  Source of preview.png, the 1200x630 image shown when the site's link is
+  shared. Serve the repo root and screenshot this page at exactly that size:
+
+    python3 -m http.server 8765
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --window-size=1200,630 --hide-scrollbars --virtual-time-budget=5000 \
+      --screenshot=preview.png http://localhost:8765/tools/preview.html
+
+  The table, chips, cards and button icons copy the ones in app.js.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Preview image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root { --u: 6px; --ink: #e6eeff; --hero: #ffd23f; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0d1220;
+  font-family: "Press Start 2P", monospace; }
+.px, canvas { image-rendering: pixelated; display: block; position: absolute; }
+#felt { left: calc(var(--u) * 12); top: calc(var(--u) * 5); width: calc(var(--u) * 96); height: calc(var(--u) * 72); }
+.card { position: absolute; top: calc(var(--u) * 58); width: calc(var(--u) * 22); height: calc(var(--u) * 32);
+  background: #f4f1e8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 2);
+  box-shadow: 0 calc(var(--u) * -1) 0 #05070d, 0 var(--u) 0 #05070d, calc(var(--u) * -1) 0 0 #05070d, var(--u) 0 0 #05070d,
+    var(--u) calc(var(--u) * 2) 0 var(--u) #03050a; }
+.card b { font-weight: 400; font-size: calc(var(--u) * 9); line-height: 1; }
+.card .px { position: static; }
+h1 { position: absolute; left: calc(var(--u) * 118); top: calc(var(--u) * 15); margin: 0; font-weight: 400;
+  font-size: calc(var(--u) * 9); line-height: 1.5; color: var(--ink); }
+h1 span { color: var(--hero); }
+.act { position: absolute; top: calc(var(--u) * 66); width: calc(var(--u) * 19); height: calc(var(--u) * 15);
+  display: grid; place-items: center;
+  box-shadow: 0 calc(var(--u) * -1) 0 var(--ink), 0 var(--u) 0 var(--ink), calc(var(--u) * -1) 0 0 var(--ink), var(--u) 0 0 var(--ink),
+    0 calc(var(--u) * 3) 0 #05070d; }
+.act .px { position: static; }
+</style>
+</head>
+<body>
+<canvas id="felt" width="96" height="72"></canvas>
+<h1>PREFLOP<br><span>EDGE</span><br>TRAINER</h1>
+<script>
+(function () {
+  var SPR = {
+    chip: ['  ooooo  ', ' occwcco ', 'occrrrcco', 'ocrcccrco', 'owrcccrwo', 'ocrcccrco', 'occrrrcco', ' occwcco ', '  ooooo  '],
+    fold: ['xx     xx', 'xxx   xxx', ' xxx xxx ', '  xxxxx  ', '   xxx   ', '  xxxxx  ', ' xxx xxx ', 'xxx   xxx', 'xx     xx'],
+    call: ['  xxxxx  ', ' xxxxxxx ', 'xxx   xxx', 'xx     xx', 'xx     xx', 'xx     xx', 'xxx   xxx', ' xxxxxxx ', '  xxxxx  '],
+    raise: ['    x    ', '   xxx   ', '  xxxxx  ', ' xxxxxxx ', 'xxxxxxxxx', '   xxx   ', '   xxx   ', '   xxx   ', '   xxx   '],
+    s: ['   x   ', '  xxx  ', ' xxxxx ', 'xxxxxxx', 'xx x xx', '   x   ', '  xxx  '],
+    h: [' xx xx ', 'xxxxxxx', 'xxxxxxx', 'xxxxxxx', ' xxxxx ', '  xxx  ', '   x   ']
+  };
+  var BLUE = { o: '#05070d', c: '#3b6fd9', r: '#9cc0ff', w: '#ffffff' }, RED = { o: '#05070d', c: '#e0304e', r: '#ffa3b3', w: '#ffffff' };
+  var SVG = 'http://www.w3.org/2000/svg';
+  // One sprite as an inline SVG, `cell` stage pixels per sprite pixel.
+  function spr(name, pal, cell) {
+    var rows = SPR[name], svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + rows[0].length + ' ' + rows.length);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('class', 'px');
+    svg.style.width = 'calc(var(--u) * ' + rows[0].length * cell + ')';
+    svg.style.height = 'calc(var(--u) * ' + rows.length * cell + ')';
+    rows.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) {
+        if (!pal[row[x]]) continue;
+        var r = document.createElementNS(SVG, 'rect');
+        r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', 1); r.setAttribute('height', 1);
+        r.setAttribute('fill', pal[row[x]]);
+        svg.appendChild(r);
+      }
+    });
+    return svg;
+  }
+  function at(el, x, y) {
+    el.style.left = 'calc(var(--u) * ' + x + ')';
+    el.style.top = 'calc(var(--u) * ' + y + ')';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  // The table: the same stadium and colours as drawFelt() in app.js.
+  var g = document.getElementById('felt').getContext('2d'), CX = 48, CY = 36, HALF = 12, R_TABLE = 32, R_FELT = 27;
+  for (var y = 0; y < 72; y++) {
+    for (var x = 0; x < 96; x++) {
+      var dx = Math.max(0, Math.abs(x + 0.5 - CX) - HALF), d = Math.sqrt(dx * dx + (y + 0.5 - CY) * (y + 0.5 - CY));
+      if (d > R_TABLE + 1) continue;
+      g.fillStyle = d > R_TABLE ? '#05070d' : d > R_FELT + 1 ? (y + 0.5 < CY - 6 ? '#3a4467' : '#2b3454') :
+        d > R_FELT ? '#05070d' : d > R_FELT - 7 && d <= R_FELT - 6 ? '#17725f' : '#12614f';
+      g.fillRect(x, y, 1, 1);
+    }
+  }
+
+  // Chips on the felt: two blinds and a raise to face.
+  function stack(n, pal, x, y) { for (var i = 0; i < n; i++) at(spr('chip', pal, 1), x, y - 2 * i); }
+  stack(1, BLUE, 34, 26);
+  stack(2, BLUE, 50, 18);
+  stack(4, RED, 76, 30);
+
+  // Hero's cards, a hand that sits on the line.
+  [['K', 'h', '#e0304e', 37], ['J', 's', '#151b2b', 63]].forEach(function (c) {
+    var card = document.createElement('div'), rank = document.createElement('b');
+    card.className = 'card';
+    card.style.left = 'calc(var(--u) * ' + c[3] + ')';
+    rank.textContent = c[0];
+    rank.style.color = c[2];
+    card.appendChild(rank);
+    card.appendChild(spr(c[1], { x: c[2] }, 2));
+    document.body.appendChild(card);
+  });
+
+  // The three answers.
+  [['fold', '#7483a8', 119], ['call', '#35d07f', 143], ['raise', '#ff4d6d', 167]].forEach(function (a) {
+    var b = document.createElement('div');
+    b.className = 'act';
+    b.style.left = 'calc(var(--u) * ' + a[2] + ')';
+    b.style.background = a[1];
+    b.appendChild(spr(a[0], { x: '#0d1220' }, 1));
+    document.body.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
