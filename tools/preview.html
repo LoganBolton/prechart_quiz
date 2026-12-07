@@ -30,6 +30,9 @@ html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; backgrou
 .card .px { position: static; }
 h1 { position: absolute; left: calc(var(--u) * 118); top: calc(var(--u) * 22); margin: 0; font-weight: 400;
   font-size: calc(var(--u) * 9); line-height: 1.5; color: var(--ink); }
+/* The font is monospaced, which leaves holes after F and before I. Each <i> is
+   pulled one font pixel (an eighth of an em) to the left to close them. */
+h1 i { font-style: normal; margin-left: -.125em; }
 .act { position: absolute; top: calc(var(--u) * 66); width: calc(var(--u) * 19); height: calc(var(--u) * 15);
   display: grid; place-items: center;
   box-shadow: 0 calc(var(--u) * -1) 0 var(--ink), 0 var(--u) 0 var(--ink), calc(var(--u) * -1) 0 0 var(--ink), var(--u) 0 0 var(--ink),
@@ -39,7 +42,7 @@ h1 { position: absolute; left: calc(var(--u) * 118); top: calc(var(--u) * 22); m
 </head>
 <body>
 <canvas id="felt" width="96" height="72"></canvas>
-<h1>PREFLOP<br>TRAINER</h1>
+<h1>PREF<i>L</i>OP<br>TRA<i>I</i>NER</h1>
 <script>
 (function () {
   var SPR = {
