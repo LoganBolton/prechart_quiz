@@ -7,6 +7,9 @@
   var css = getComputedStyle(document.documentElement);
   var C = function (n) { return css.getPropertyValue('--' + n).trim(); };
 
+  // Seat names by table size. A chart set is only dealt at the table size it
+  // was solved for (set.seats, 6 unless it says otherwise). Every set so far is
+  // 6-max, so the 8-seat table is drawn here but not offered in settings.
   var POS = {
     6: ['LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'],
     8: ['UTG', 'UTG1', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB']
@@ -260,11 +263,16 @@
       sp.pool = L.marginal(sp.compiled);
     });
   });
+  function seatsOf(set) { return set.seats || 6; }
+  var TABLES = [];
+  SETS.forEach(function (set) { if (TABLES.indexOf(seatsOf(set)) < 0) TABLES.push(seatsOf(set)); });
+  TABLES.sort(function (a, b) { return a - b; });
+  if (TABLES.indexOf(settings.seats) < 0) settings.seats = TABLES[0]; // a saved table size with no charts
 
   function spotsFor(s) {
     var out = [];
     SETS.forEach(function (set) {
-      if (!!set.ante !== !!s.ante || set.depthBb !== s.depth || (set.rake || 'low') !== s.rake) return;
+      if (seatsOf(set) !== s.seats || !!set.ante !== !!s.ante || set.depthBb !== s.depth || (set.rake || 'low') !== s.rake) return;
       set.spots.forEach(function (sp) {
         if (POS[s.seats].indexOf(sp.hero) < 0 || !sp.pool.length) return;
         var open = s.modes.indexOf('open') >= 0, three = s.modes.indexOf('3bet') >= 0, four = s.modes.indexOf('4bet') >= 0;
@@ -698,10 +706,13 @@
   function anySpot(test) { return SETS.some(function (set) { return set.spots.some(function (sp) { return test(sp, set); }); }); }
   function openSettings() {
     openSheet(function (body) {
-      body.appendChild(segRow('SEATS', [6, 8].map(function (n) {
-        return { id: n, text: String(n), aria: n + ' seats', on: settings.seats === n, locked: !has({ seats: n }) && settings.seats !== n,
-          pick: function () { settings.seats = n; } };
-      })));
+      // Table size, offered only when chart sets exist for more than one.
+      if (TABLES.length > 1) {
+        body.appendChild(segRow('SEATS', TABLES.map(function (n) {
+          return { id: n, text: String(n), aria: n + ' seats', on: settings.seats === n, locked: !has({ seats: n }) && settings.seats !== n,
+            pick: function () { settings.seats = n; } };
+        })));
+      }
       // Stack depth the ranges were solved for. A depth with no data is locked.
       function hasSet(d, r) { return SETS.some(function (set) { return set.depthBb === d && (set.rake || 'low') === r; }); }
       body.appendChild(segRow('BB', [100, 200].map(function (d) {

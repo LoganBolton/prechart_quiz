@@ -34,5 +34,4 @@ down to zero in the published charts.
 - Limped pots and ante games. No charts for those yet.
 - 200bb at small-stakes rake. The only free 200bb set assumes a lower rake than
   micro stakes actually have.
-- Real 8-max charts. The 8-seat table reuses the 6-max charts for the last six
-  seats (LJ to BB), so you're never dealt UTG or UTG+1.
+- 8-max. There are no free 8-max charts, so the table is always six seats.
