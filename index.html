@@ -116,10 +116,12 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 @keyframes flash-ok  { 0% { box-shadow: 0 0 0 8px var(--call); }  100% { box-shadow: 0 0 0 0 transparent; } }
 @keyframes flash-bad { 0% { box-shadow: 0 0 0 8px var(--raise); } 100% { box-shadow: 0 0 0 0 transparent; } }
 
-/* answer chart, shown over the table after a miss */
-#chart { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 101); background: var(--panel);
+/* answer chart, shown over the table after a miss. It starts a little above
+   the stage so the gap over the top label matches the gap under it. */
+#chart { position: absolute; left: 0; right: 0; top: calc(var(--u) * -3); height: calc(var(--u) * 104); background: var(--panel);
   box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line), -3px 0 0 var(--line), 3px 0 0 var(--line);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 2); }
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: calc(var(--u) * 2);
+  padding-bottom: calc(var(--u) * .8); }
 /* The chart with a label on two sides: hands above the diagonal are suited
    (the label along the top), hands below it offsuit (the label down the left).
    The right padding matches the left label so the grid stays centred. */
