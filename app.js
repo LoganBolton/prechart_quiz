@@ -433,6 +433,14 @@
       plate.className = 'plate';
       plate.textContent = label;
       seat.appendChild(plate);
+      if (spot.set.game === 'mtt') {
+        // Chips behind, in big blinds, after blinds, ante and any shove.
+        var num = document.createElement('div'), behind = spot.set.depthBb -
+          (pos === 'SB' ? 0.5 : pos === 'BB' ? 1 + (spot.set.bbAnte ? 1 : 0) : 0);
+        num.className = 'num' + (at[1] < CY ? ' up' : ''); // above the plate on the far side, clear of the rim
+        num.textContent = state === 'raise' ? 'ALL IN' : String(behind);
+        seat.appendChild(num);
+      }
       seats.appendChild(place(seat, at[0] - (wide ? 10.5 : 8.5), at[1] - 2));
 
       // Chips sit right in front of the seat that put them in.
