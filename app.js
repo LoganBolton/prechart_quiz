@@ -8,8 +8,8 @@
   var C = function (n) { return css.getPropertyValue('--' + n).trim(); };
 
   // Seat names by table size. A chart set is only dealt at the table size it
-  // was solved for (set.seats, 6 unless it says otherwise). Every set so far is
-  // 6-max, so the 8-seat table is drawn here but not offered in settings.
+  // was solved for (set.seats, 6 unless it says otherwise). The cash charts are
+  // 6-max; the tournament push/fold solves are 8 seats.
   var POS = {
     6: ['LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'],
     8: ['UTG', 'UTG1', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB']
@@ -246,8 +246,12 @@
     get: function (k, d) { try { var v = localStorage.getItem('pet.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem('pet.' + k, JSON.stringify(v)); } catch (e) { /* storage may be unavailable */ } }
   };
-  var DEFAULTS = { seats: 6, depth: 200, rake: 'low', modes: ['open'], limp: false, ante: false };
-  var settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
+  // game: 'cash' uses seats/depth/rake/modes/limp/ante; 'mtt' uses mtt.*.
+  var DEFAULTS = { game: 'cash', seats: 6, depth: 200, rake: 'low', modes: ['open'], limp: false, ante: false,
+    mtt: { depth: 10, ante: true, modes: ['shove', 'call'] } };
+  function fresh() { return JSON.parse(JSON.stringify(DEFAULTS)); } // nothing shared with DEFAULTS
+  var settings = Object.assign(fresh(), store.get('settings', {}));
+  settings.mtt = Object.assign(fresh().mtt, settings.mtt);
   var misses = store.get('misses', {});
   var streak = 0, history = [], current = null, answered = false, lastKey = '', timer = 0;
   // past: every hand played this session, oldest first. While one of them is
@@ -264,15 +268,30 @@
     });
   });
   function seatsOf(set) { return set.seats || 6; }
-  var TABLES = [];
-  SETS.forEach(function (set) { if (TABLES.indexOf(seatsOf(set)) < 0) TABLES.push(seatsOf(set)); });
+  function gameOf(set) { return set.game || 'cash'; }
+  var MTT_SETS = SETS.filter(function (set) { return gameOf(set) === 'mtt'; });
+  var MTT_SEATS = MTT_SETS.length ? seatsOf(MTT_SETS[0]) : 8;
+  function tableSize(s) { return (s || settings).game === 'mtt' ? MTT_SEATS : (s || settings).seats; }
+  var TABLES = []; // cash table sizes
+  SETS.forEach(function (set) { if (gameOf(set) === 'cash' && TABLES.indexOf(seatsOf(set)) < 0) TABLES.push(seatsOf(set)); });
   TABLES.sort(function (a, b) { return a - b; });
   if (TABLES.indexOf(settings.seats) < 0) settings.seats = TABLES[0]; // a saved table size with no charts
 
   function spotsFor(s) {
     var out = [];
+    if (s.game === 'mtt') {
+      MTT_SETS.forEach(function (set) {
+        if (set.depthBb !== s.mtt.depth || !!set.ante !== !!s.mtt.ante) return;
+        set.spots.forEach(function (sp) {
+          if (!sp.pool.length) return;
+          if ((sp.type === 'push' && s.mtt.modes.indexOf('shove') >= 0) ||
+              (sp.type === 'vspush' && s.mtt.modes.indexOf('call') >= 0)) out.push(sp);
+        });
+      });
+      return out;
+    }
     SETS.forEach(function (set) {
-      if (seatsOf(set) !== s.seats || !!set.ante !== !!s.ante || set.depthBb !== s.depth || (set.rake || 'low') !== s.rake) return;
+      if (gameOf(set) !== 'cash' || seatsOf(set) !== s.seats || !!set.ante !== !!s.ante || set.depthBb !== s.depth || (set.rake || 'low') !== s.rake) return;
       set.spots.forEach(function (sp) {
         if (POS[s.seats].indexOf(sp.hero) < 0 || !sp.pool.length) return;
         var open = s.modes.indexOf('open') >= 0, three = s.modes.indexOf('3bet') >= 0, four = s.modes.indexOf('4bet') >= 0;
@@ -283,7 +302,7 @@
     return out;
   }
   function withSetting(patch) { return Object.assign({}, settings, patch); }
-  if (!spotsFor(settings).length) settings = Object.assign({}, DEFAULTS);
+  if (!spotsFor(settings).length) settings = fresh();
 
   // ---------- dealing ----------
   function pickWeighted(items, weight) {
@@ -391,7 +410,7 @@
   // What each seat has done before the action reaches hero.
   function seatState(spot, pos, order) {
     var hero = order.indexOf(spot.hero), i = order.indexOf(pos);
-    if (spot.type === 'vsopen' && pos === spot.opener) return 'raise';
+    if ((spot.type === 'vsopen' || spot.type === 'vspush') && pos === spot.opener) return 'raise';
     // Facing a 3-bet: hero opened, one seat re-raised, everyone else is out.
     if (spot.type === 'vs3bet') return pos === spot.threebettor ? 'raise' : 'folded';
     if (spot.type === 'limp' && spot.limpers.indexOf(pos) >= 0) return 'limp';
@@ -401,7 +420,7 @@
 
   // Seats, chips and the dealer button for the current hand.
   function renderSeats() {
-    var spot = current.spot, n = settings.seats, order = POS[n], heroIdx = order.indexOf(spot.hero);
+    var spot = current.spot, n = tableSize(), order = POS[n], heroIdx = order.indexOf(spot.hero);
     var seats = $('seats');
     seats.textContent = '';
     var placed = [], dealerSpots = []; // chip stacks put down so far: [x, y, chips]
@@ -417,7 +436,8 @@
       seats.appendChild(place(seat, at[0] - (wide ? 10.5 : 8.5), at[1] - 2));
 
       // Chips sit right in front of the seat that put them in.
-      var bet = inFront(at, 0.4), twoStacks = state === 'raise' && spot.type === 'vs3bet';
+      // A 3-bet or an all-in shove is two stacks, so it reads as big.
+      var bet = inFront(at, 0.4), twoStacks = state === 'raise' && (spot.type === 'vs3bet' || spot.type === 'vspush');
       var out = null, pal = CHIP.blind; // out: [x, y, chips] per stack
       if (twoStacks) {
         // A 3-bet is two stacks, so it reads as bigger than hero's open. They
@@ -434,7 +454,7 @@
         seats.appendChild(chipStack(st[2], pal, st[0] + shift[0], st[1] + shift[1]));
         placed.push([st[0] + shift[0], st[1] + shift[1], st[2]]);
       });
-      if (spot.set.ante) {
+      if (spot.set.ante && (!spot.set.bbAnte || pos === 'BB')) { // a big-blind ante is posted by the BB alone
         var an = inFront(at, 0.82);
         seats.appendChild(chipStack(1, CHIP.ante, an[0], an[1]));
       }
@@ -479,13 +499,14 @@
   var ICON = { fold: 'fold', call: 'call', raise: 'raise' };
   var FILL = { r: C('raise'), c: C('call'), f: '#202a49' };
   var LABEL = { fold: 'Fold', call: 'Call', raise: 'Raise' };
-  var RAISE_ICON = { vsopen: 'threebet', vs3bet: 'fourbet' }, RAISE_LABEL = { vsopen: '3-bet', vs3bet: '4-bet' };
+  var RAISE_ICON = { vsopen: 'threebet', vs3bet: 'fourbet' }, RAISE_LABEL = { vsopen: '3-bet', vs3bet: '4-bet', push: 'All in' };
+  var CALL_LABEL = { vspush: 'Call all in' };
   function icon(a, spot) { return (a === 'raise' && RAISE_ICON[spot.type]) || ICON[a]; }
   function actionButton(a, spot) {
     var b = document.createElement('button');
     b.className = 'act ' + a;
     b.dataset.a = a;
-    b.setAttribute('aria-label', (a === 'raise' && RAISE_LABEL[spot.type]) || LABEL[a]);
+    b.setAttribute('aria-label', (a === 'raise' && RAISE_LABEL[spot.type]) || (a === 'call' && CALL_LABEL[spot.type]) || LABEL[a]);
     b.appendChild(spr(icon(a, spot), { x: C('bg') }, 'var(--p) * 5'));
     b.addEventListener('click', function () { answer(a); });
     return b;
@@ -696,6 +717,14 @@
   function anySpot(test) { return SETS.some(function (set) { return set.spots.some(function (sp) { return test(sp, set); }); }); }
   function openSettings() {
     openSheet(function (body) {
+      // Cash charts or tournament push/fold, offered when both exist.
+      if (MTT_SETS.length) {
+        body.appendChild(segRow('GAME', [
+          { id: 'cash', text: 'CASH', aria: 'Cash game charts', on: settings.game === 'cash', locked: false, pick: function () { settings.game = 'cash'; } },
+          { id: 'mtt', text: 'MTT', aria: 'Tournament push or fold', on: settings.game === 'mtt', locked: false, pick: function () { settings.game = 'mtt'; } }
+        ]));
+      }
+      if (settings.game === 'mtt') { mttRows(body); return; }
       // Table size, offered only when chart sets exist for more than one.
       if (TABLES.length > 1) {
         body.appendChild(segRow('SEATS', TABLES.map(function (n) {
@@ -750,6 +779,34 @@
       }
     });
   }
+  // Tournament settings: the stack everyone has, the ante, and which side of
+  // the shove gets dealt. Every option is its own solve (tools/pushfold).
+  function mttRows(body) {
+    var depths = [];
+    MTT_SETS.forEach(function (set) { if (depths.indexOf(set.depthBb) < 0) depths.push(set.depthBb); });
+    depths.sort(function (a, b) { return a - b; });
+    function hasMtt(d, a) { return MTT_SETS.some(function (set) { return set.depthBb === d && !!set.ante === a; }); }
+    body.appendChild(segRow('BB', depths.map(function (d) {
+      return { id: d, text: String(d), aria: d + ' big blind stacks', on: settings.mtt.depth === d,
+        locked: !hasMtt(d, settings.mtt.ante), pick: function () { settings.mtt.depth = d; } };
+    })));
+    body.appendChild(segRow('ANTE', [
+      { id: 'on', text: 'BB', aria: 'Big blind ante', on: settings.mtt.ante, locked: !hasMtt(settings.mtt.depth, true), pick: function () { settings.mtt.ante = true; } },
+      { id: 'off', text: 'NONE', aria: 'No ante', on: !settings.mtt.ante, locked: !hasMtt(settings.mtt.depth, false), pick: function () { settings.mtt.ante = false; } }
+    ]));
+    body.appendChild(segRow('SPOT', [
+      { id: 'shove', text: 'SHOVE', aria: 'Shove or fold' },
+      { id: 'call', text: 'CALL', aria: 'Call a shove or fold' }
+    ].map(function (m) {
+      var on = settings.mtt.modes.indexOf(m.id) >= 0;
+      return { id: m.id, text: m.text, aria: m.aria, on: on, locked: false,
+        pick: function () {
+          if (!on) settings.mtt.modes.push(m.id);
+          else if (settings.mtt.modes.length > 1) settings.mtt.modes = settings.mtt.modes.filter(function (x) { return x !== m.id; });
+        } };
+    })));
+  }
+
   // ---------- sizing ----------
   // The page is one column: status strip (60 tall), stage, action buttons
   // (116), with 8 of padding around the stage. Those are --p units and mirror

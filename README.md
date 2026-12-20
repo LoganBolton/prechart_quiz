@@ -21,6 +21,23 @@ Everything is from RangeConverter's free 6-max cash charts:
 They're solver charts with every hand rounded to 0, 50 or 100%. Opens are 2.5bb,
 or 3bb from the small blind.
 
+## Tournaments
+
+Settings → GAME → MTT switches to short-stack push/fold for an 8-seat table:
+shove or fold when it's folded to you, or call or fold facing a shove. Stacks
+are 4, 6, 8 or 10bb, with a 1bb big-blind ante or none.
+
+These charts aren't from anywhere else. They're solved in this repo by
+`tools/pushfold/`: exact all-in equities for every hand matchup (every board
+dealt), then the push/fold equilibrium for each seat. Run the same solver
+heads-up and it matches HoldemResources' published heads-up Nash table on
+every hand I checked.
+
+What the model leaves out: everyone has the same stack, nobody overcalls once
+someone has called, and it's chip EV, so it ignores pay jumps (bubbles, final
+tables). Above about 10bb real solvers start mixing in small raises, which is
+why it stops there.
+
 ## What's missing
 
 - Limped pots and ante games. No charts for those yet.

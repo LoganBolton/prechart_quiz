@@ -89,7 +89,8 @@
       call: call,
       mix: mix,
       out: out,
-      actions: anyCall || spot.type !== 'rfi' ? ['fold', 'call', 'raise'] : ['fold', 'raise'],
+      actions: spot.type === 'push' ? ['fold', 'raise'] : spot.type === 'vspush' ? ['fold', 'call'] :
+        anyCall || spot.type !== 'rfi' ? ['fold', 'call', 'raise'] : ['fold', 'raise'],
       category: category,
       accept: function (k) {
         var c = category(k);

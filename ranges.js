@@ -7,6 +7,9 @@
 //   vsopen  facing a single open   actions: fold / call / raise (3-bet), opener: seat that opened
 //   vs3bet  hero opened, got 3-bet actions: fold / call / raise (4-bet), threebettor: seat that 3-bet
 //           ranges.out lists hands hero never opens from that seat, so the spot cannot arise
+//   push    tournament, folded to hero   actions: fold / raise (shove all in)
+//   vspush  tournament, facing a shove   actions: fold / call (all in), opener: seat that shoved
+// Sets with game "mtt" are 8-seat tournament push/fold solves (tools/pushfold).
 // ranges.raise and ranges.call are hands played that way every time. ranges.mix
 // holds the 50/50 hands: rf = raise or fold, rc = raise or call, cf = call or fold.
 // Seats, 6-max: LJ HJ CO BTN SB BB (the source calls LJ "UTG" and HJ "MP").
@@ -1748,6 +1751,3330 @@
       "cf": "K7s,K6s,76s,44,33"
      },
      "out": "A2o,K6o,K5o,K4o,K3o,K2o,Q8o,Q7o,Q6o,Q5o,Q4o,Q3o,Q2o,J7o,J6o,J5o,J4o,J3s,J3o,J2s,J2o,T7o,T6o,T5s,T5o,T4s,T4o,T3s,T3o,T2s,T2o,97o,96o,95s,95o,94s,94o,93s,93o,92s,92o,87o,86o,85o,84s,84o,83s,83o,82s,82o,76o,75o,74o,73s,73o,72s,72o,65o,64o,63s,63o,62s,62o,54o,53o,52s,52o,43s,43o,42s,42o,32s,32o"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-4bb-bbante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": true,
+  "bbAnte": true,
+  "depthBb": 4,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 4bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,T6o,66,65s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,J4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {
+      "cf": "J4o"
+     }
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,T6o,96o,86o,66,65s,A5o,K5o,Q5o,J5o,T5o,55,A4o,K4o,Q4o,J4o,44,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,33,A2o,K2o,Q2o,J2o,22",
+     "mix": {
+      "cf": "62s,T2o"
+     }
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,72s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,62s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,33,32s,A2o,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o,22",
+     "mix": {}
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-6bb-bbante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": true,
+  "bbAnte": true,
+  "depthBb": 6,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 6bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "call": "",
+     "mix": {
+      "rf": "A2o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "KTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "KTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "KTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "KTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "KTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "JTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,86o,76o,66,65s,64s,A5o,K5o,55,54s,53s,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "J3s,63s,65o,43s"
+     }
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,T8s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {
+      "rf": "K6s,QTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,86o,76o,66,65s,64s,63s,A5o,K5o,65o,55,54s,53s,A4o,K4o,44,43s,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {
+      "rf": "87s"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "QTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "QTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "QTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "K3s"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,86o,76o,66,65s,64s,63s,A5o,K5o,65o,55,54s,53s,A4o,K4o,44,43s,A3o,K3o,33,A2o,K2o,22",
+     "mix": {
+      "cf": "T7o"
+     }
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,K8o,88,87s,A7o,K7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,K8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,65o,55,54s,53s,A4o,K4o,44,43s,A3o,K3o,33,A2o,K2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,Q8o,88,87s,A7o,K7o,77,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,JTo,TT,T9s,A9o,K9o,Q9o,99,A8o,K8o,88,A7o,K7o,77,A6o,K6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,J9o,99,98s,97s,A8o,K8o,Q8o,88,87s,A7o,K7o,77,76s,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,65o,55,54s,53s,52s,A4o,K4o,Q4o,44,43s,A3o,K3o,Q3o,33,A2o,K2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,Q8o,J8o,T8o,88,87s,86s,A7o,K7o,Q7o,77,76s,A6o,K6o,Q6o,66,A5o,K5o,Q5o,55,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,Q8o,J8o,88,87s,A7o,K7o,Q7o,77,76s,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,54o,44,43s,42s,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,A4o,K4o,Q4o,J4o,T4o,44,43s,A3o,K3o,Q3o,J3o,T3o,33,A2o,K2o,Q2o,J2o,T2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,A4o,K4o,Q4o,J4o,T4o,44,43s,A3o,K3o,Q3o,J3o,T3o,33,A2o,K2o,Q2o,J2o,T2o,22",
+     "mix": {}
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-8bb-bbante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": true,
+  "bbAnte": true,
+  "depthBb": 8,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 8bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,A8o,88,77,66,55,44,33,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {
+      "cf": "QTs"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,A8o,88,A7o,77,66,A5o,55,44,33,22",
+     "call": "",
+     "mix": {
+      "rf": "98s"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {
+      "cf": "T8s"
+     }
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,T8s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "call": "",
+     "mix": {
+      "rf": "JTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {
+      "cf": "KTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {
+      "rf": "Q8s"
+     }
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,99,98s,97s,A8o,K8o,88,87s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,99,98s,97s,A8o,K8o,88,87s,86s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,88,87s,A7o,K7o,77,76s,A6o,K6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,A8o,K8o,Q8o,88,87s,86s,A7o,K7o,77,76s,A6o,K6o,66,65s,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "call": "",
+     "mix": {
+      "rf": "T6s"
+     }
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,A9o,K9o,Q9o,99,A8o,K8o,88,A7o,K7o,77,A6o,K6o,66,A5o,K5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "T8s"
+     }
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,A8o,K8o,Q8o,J8o,88,87s,86s,A7o,K7o,77,76s,A6o,K6o,66,65s,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,75o,65o,55,54s,53s,A4o,K4o,Q4o,J4o,44,43s,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "call": "",
+     "mix": {
+      "rf": "52s"
+     }
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,T6o,66,65s,A5o,K5o,Q5o,J5o,55,A4o,K4o,Q4o,J4o,44,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,22",
+     "mix": {}
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-10bb-bbante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": true,
+  "bbAnte": true,
+  "depthBb": 10,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 10bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A5s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,99,88,77,66,55,44,33",
+     "call": "",
+     "mix": {
+      "rf": "A6s,98s"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {
+      "cf": "A3s,QTs"
+     }
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,88,77,66,55,44,33,22",
+     "call": "",
+     "mix": {
+      "rf": "A2s"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "A9o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "A9o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "A9o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "A9o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,TT,T9s,T8s,A9o,99,98s,A8o,88,A7o,77,66,A5o,55,44,33,22",
+     "call": "",
+     "mix": {
+      "rf": "JTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,JTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {
+      "cf": "JTs"
+     }
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {
+      "cf": "T9s,A2o"
+     }
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,99,98s,97s,A8o,88,87s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {
+      "rf": "86s"
+     }
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "JTo"
+     }
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,A8o,K8o,88,87s,86s,A7o,K7o,77,76s,75s,A6o,K6o,66,65s,A5o,K5o,55,54s,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,JTo,TT,A9o,K9o,99,A8o,K8o,88,A7o,K7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,99,98s,A8o,K8o,88,A7o,K7o,77,A6o,K6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,44,43s,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "call": "",
+     "mix": {
+      "rf": "92s,75o"
+     }
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,A7o,K7o,Q7o,J7o,77,A6o,K6o,Q6o,66,A5o,K5o,Q5o,55,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,22",
+     "mix": {
+      "cf": "Q2o"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-4bb-noante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": false,
+  "bbAnte": false,
+  "depthBb": 4,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 4bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {
+      "cf": "T8s,98s,A4o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,A8o,98o,88,87s,86s,85s,A7o,77,76s,75s,A6o,66,65s,64s,A5o,55,54s,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "Q3s,J5s,T8o,87o"
+     }
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
+     "mix": {
+      "cf": "QTs,A5o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
+     "mix": {
+      "cf": "QTs,A5o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
+     "mix": {
+      "cf": "QTs,A5o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
+     "mix": {
+      "cf": "QTs,A5o"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "QTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,T8o,98o,88,87s,86s,85s,A7o,K7o,87o,77,76s,75s,A6o,K6o,66,65s,64s,A5o,55,54s,53s,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "J8o,74s"
+     }
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {
+      "rf": "K7s"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "JTs"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "JTs"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {
+      "cf": "JTs"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "JTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,97o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,A5o,K5o,55,54s,53s,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "K8o"
+     }
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,A5o,K5o,55,54s,53s,A4o,K4o,44,A3o,K3o,33,A2o,22",
+     "mix": {
+      "cf": "43s"
+     }
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,99,98s,A8o,K8o,88,A7o,K7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,QTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,K8o,88,87s,A7o,K7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "Q9o"
+     }
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,97o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,63s,A5o,K5o,55,54s,53s,A4o,K4o,44,43s,A3o,K3o,33,A2o,K2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,A8o,K8o,Q8o,88,A7o,K7o,77,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,Q8o,88,87s,A7o,K7o,77,76s,A6o,K6o,66,65s,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,65o,55,54s,53s,A4o,K4o,Q4o,44,43s,A3o,K3o,33,A2o,K2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,A5o,K5o,Q5o,J5o,T5o,55,54s,A4o,K4o,Q4o,J4o,44,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,A5o,K5o,Q5o,J5o,T5o,55,54s,53s,A4o,K4o,Q4o,J4o,44,A3o,K3o,Q3o,J3o,33,A2o,K2o,Q2o,J2o,22",
+     "mix": {}
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-6bb-noante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": false,
+  "bbAnte": false,
+  "depthBb": 6,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 6bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A5s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,JJ,JTs,J9s,ATo,TT,T9s,99,88,77,66,55,44,33",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {
+      "cf": "K9s"
+     }
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,88,77,66,55,44,33",
+     "call": "",
+     "mix": {
+      "rf": "A3s,98s,22"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "KQo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "KQo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "KQo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {
+      "cf": "KQo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,A8o,88,A7o,77,66,55,44,33,22",
+     "call": "",
+     "mix": {
+      "rf": "QJo,T8s"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {
+      "cf": "QTs,KJo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,66,A5o,55,44,33,22",
+     "mix": {
+      "cf": "Q9s"
+     }
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,T8s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "call": "",
+     "mix": {
+      "rf": "JTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,JTo,TT,T9s,A9o,K9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,99,98s,97s,A8o,K8o,88,87s,86s,A7o,K7o,77,76s,A6o,K6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,K9o,99,A8o,K8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,99,98s,A8o,K8o,88,A7o,K7o,77,A6o,K6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,J6o,86o,76o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,53s,A4o,K4o,Q4o,44,43s,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,A7o,K7o,Q7o,J7o,77,A6o,K6o,Q6o,66,A5o,K5o,Q5o,55,A4o,K4o,Q4o,44,A3o,K3o,33,A2o,K2o,22",
+     "mix": {}
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-8bb-noante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": false,
+  "bbAnte": false,
+  "depthBb": 8,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 8bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,JJ,JTs,TT,T9s,99,88,77,66,55,44",
+     "call": "",
+     "mix": {
+      "rf": "A8s,Q9s"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "mix": {
+      "cf": "ATs,AJo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "mix": {
+      "cf": "ATs,AJo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "mix": {
+      "cf": "ATs,AJo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "mix": {
+      "cf": "ATs,AJo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "mix": {
+      "cf": "ATs,AJo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66",
+     "mix": {
+      "cf": "KJs,KQo"
+     }
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A5s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,JJ,JTs,J9s,ATo,TT,T9s,99,88,77,66,55,44",
+     "call": "",
+     "mix": {
+      "rf": "33"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66",
+     "mix": {
+      "cf": "55"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,88,77,66,55,44,33",
+     "call": "",
+     "mix": {
+      "rf": "22"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {
+      "cf": "QJs"
+     }
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,TT,T9s,T8s,A9o,99,98s,A8o,88,A7o,77,66,55,44,33,22",
+     "call": "",
+     "mix": {
+      "rf": "J8s"
+     }
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {
+      "cf": "QTs"
+     }
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,JTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "call": "",
+     "mix": {
+      "rf": "K8s"
+     }
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,99,98s,97s,A8o,88,87s,86s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {
+      "rf": "65s"
+     }
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,QTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,76o,66,65s,64s,A5o,K5o,Q5o,55,54s,53s,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,J9o,T9o,99,98s,A8o,K8o,Q8o,88,A7o,K7o,77,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "mix": {
+      "cf": "Q7o"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "pf-8max-10bb-noante",
+  "verified": true,
+  "game": "mtt",
+  "seats": 8,
+  "ante": false,
+  "bbAnte": false,
+  "depthBb": 10,
+  "source": "tools/pushfold/solve.py",
+  "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 10bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
+  "spots": [
+   {
+    "id": "push-UTG",
+    "type": "push",
+    "hero": "UTG",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,KJs,KTs,AQo,QQ,QJs,QTs,AJo,JJ,JTs,TT,99,88,77,66",
+     "call": "",
+     "mix": {
+      "rf": "KQo"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG-UTG1",
+    "type": "vspush",
+    "hero": "UTG1",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {
+      "cf": "77"
+     }
+    }
+   },
+   {
+    "id": "push-UTG1",
+    "type": "push",
+    "hero": "UTG1",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,JJ,JTs,J9s,TT,T9s,99,88,77,66,55",
+     "call": "",
+     "mix": {
+      "rf": "Q9s"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-LJ",
+    "type": "vspush",
+    "hero": "LJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {
+      "cf": "77"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {
+      "cf": "77"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {
+      "cf": "77"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88",
+     "mix": {
+      "cf": "77"
+     }
+    }
+   },
+   {
+    "id": "vspush-UTG1-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-UTG1-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "UTG1",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-LJ",
+    "type": "push",
+    "hero": "LJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,JJ,JTs,J9s,ATo,TT,T9s,99,88,77,66,55,44",
+     "call": "",
+     "mix": {
+      "rf": "A5s,KJo"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-HJ",
+    "type": "vspush",
+    "hero": "HJ",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {
+      "cf": "KQs"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {
+      "cf": "KQs"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {
+      "cf": "KQs"
+     }
+    }
+   },
+   {
+    "id": "vspush-LJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,KQs,AQo,QQ,AJo,JJ,TT,99,88,77,66",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-LJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "LJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-HJ",
+    "type": "push",
+    "hero": "HJ",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,88,77,66,55,44,33,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-CO",
+    "type": "vspush",
+    "hero": "CO",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-HJ-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "HJ",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-CO",
+    "type": "push",
+    "hero": "CO",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,JTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,66,A5o,55,44,33,22",
+     "call": "",
+     "mix": {
+      "rf": "KTo"
+     }
+    }
+   },
+   {
+    "id": "vspush-CO-BTN",
+    "type": "vspush",
+    "hero": "BTN",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-CO-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44",
+     "mix": {
+      "cf": "A5s,33"
+     }
+    }
+   },
+   {
+    "id": "vspush-CO-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "CO",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {
+      "cf": "A3s"
+     }
+    }
+   },
+   {
+    "id": "push-BTN",
+    "type": "push",
+    "hero": "BTN",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,99,98s,97s,A8o,88,87s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-SB",
+    "type": "vspush",
+    "hero": "SB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33",
+     "mix": {}
+    }
+   },
+   {
+    "id": "vspush-BTN-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "BTN",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "mix": {}
+    }
+   },
+   {
+    "id": "push-SB",
+    "type": "push",
+    "hero": "SB",
+    "ranges": {
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,97o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,A5o,K5o,55,54s,53s,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "call": "",
+     "mix": {
+      "rf": "43s"
+     }
+    }
+   },
+   {
+    "id": "vspush-SB-BB",
+    "type": "vspush",
+    "hero": "BB",
+    "opener": "SB",
+    "ranges": {
+     "raise": "",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,A9o,K9o,Q9o,99,A8o,K8o,88,A7o,K7o,77,A6o,K6o,66,A5o,K5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {
+      "cf": "Q6s"
+     }
     }
    }
   ]
