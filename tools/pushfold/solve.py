@@ -13,7 +13,9 @@ between the shover and the caller is exact (tools/data/equity169.json);
 between three or more players it is not modelled.
 
     python3 tools/pushfold/solve.py check     heads-up thresholds, for checking
-    python3 tools/pushfold/solve.py build     writes tools/data/pushfold.json
+
+tables.py builds the charts the quiz uses: the same game, with uneven stacks
+and ICM. This is the plain version, kept as the check on it.
 """
 import json
 import os
@@ -112,11 +114,6 @@ def _hu(s):
     return subgame(["SB", "BB"], 0, s, 0.0)
 
 
-def _spot(job):
-    ante, stack, i = job
-    return subgame(SEATS8, i, stack, ante, iters=40000)
-
-
 def check():
     """Heads-up, no ante: the largest stack (in 0.5bb steps up to 20bb) at which
     each hand still shoves / calls. Compare with any published heads-up
@@ -134,33 +131,6 @@ def check():
     return best_p, best_c
 
 
-def build():
-    jobs = [(ante, stack, i) for ante in (1.0, 0.0) for stack in (4, 6, 8, 10) for i in range(len(SEATS8) - 1)]
-    with Pool(12) as pool:
-        solved = dict(zip(jobs, pool.map(_spot, jobs)))
-    out = []
-    for ante in (1.0, 0.0):
-        for stack in (4, 6, 8, 10):
-            spots = []
-            for i, hero in enumerate(SEATS8[:-1]):
-                P, C, gain = solved[(ante, stack, i)]
-                assert gain < 0.002, (stack, ante, hero, gain)
-                shove, mix = to_ranges(P)
-                spots.append({"type": "push", "hero": hero, "stack": stack, "ante": ante,
-                              "shove": shove, "mix": mix, "pct": round(pct(P), 1), "gain": round(float(gain), 5)})
-                for j, c in zip(SEATS8[i + 1:], C):
-                    call, mix = to_ranges(c)
-                    spots.append({"type": "vspush", "hero": j, "opener": hero, "stack": stack, "ante": ante,
-                                  "call": call, "mix": mix, "pct": round(pct(c), 1)})
-                print("ante %g  %2dbb  %-4s shoves %5.1f%%  (gain %.5f)" % (ante, stack, hero, pct(P), gain), file=sys.stderr)
-            out.append({"stack": stack, "ante": ante, "spots": spots})
-    with open(os.path.join(DATA, "pushfold.json"), "w") as f:
-        json.dump(out, f, indent=1)
-
-
 if __name__ == "__main__":
-    if sys.argv[1:] == ["check"]:
-        p, c = check()
-        json.dump({"push": p, "call": c}, open(os.path.join(DATA, "pushfold-hu-check.json"), "w"), indent=1)
-    else:
-        build()
+    p, c = check()
+    json.dump({"push": p, "call": c}, open(os.path.join(DATA, "pushfold-hu-check.json"), "w"), indent=1)

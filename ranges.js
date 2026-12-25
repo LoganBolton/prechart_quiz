@@ -1763,7 +1763,7 @@
   "ante": true,
   "bbAnte": true,
   "depthBb": 4,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 4bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -2066,9 +2066,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,A6o,K6o,Q6o,J6o,66,65s,64s,A5o,K5o,Q5o,J5o,55,54s,A4o,K4o,Q4o,44,A3o,K3o,Q3o,33,A2o,K2o,Q2o,22",
-     "mix": {
-      "cf": "J4o"
-     }
+     "mix": {}
     }
    },
    {
@@ -2111,9 +2109,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,J2s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,T3s,T2s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,94s,93s,92s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,77,76s,75s,74s,73s,A6o,K6o,Q6o,J6o,T6o,96o,86o,76o,66,65s,64s,63s,A5o,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,55,54s,53s,52s,A4o,K4o,Q4o,J4o,T4o,54o,44,43s,42s,A3o,K3o,Q3o,J3o,T3o,33,A2o,K2o,Q2o,J2o,22",
-     "mix": {
-      "cf": "62s,T2o"
-     }
+     "mix": {}
     }
    },
    {
@@ -2158,7 +2154,7 @@
   "ante": true,
   "bbAnte": true,
   "depthBb": 6,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 6bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -2166,11 +2162,9 @@
     "type": "push",
     "hero": "UTG",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
      "call": "",
-     "mix": {
-      "rf": "A2o"
-     }
+     "mix": {}
     }
    },
    {
@@ -2180,10 +2174,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
-     "mix": {
-      "cf": "KTo"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -2193,10 +2185,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
-     "mix": {
-      "cf": "KTo"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -2206,10 +2196,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
-     "mix": {
-      "cf": "KTo"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -2219,10 +2207,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
-     "mix": {
-      "cf": "KTo"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -2232,10 +2218,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
-     "mix": {
-      "cf": "KTo"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -2245,9 +2229,9 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
      "mix": {
-      "cf": "JTo"
+      "cf": "T8s"
      }
     }
    },
@@ -2258,10 +2242,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,86o,76o,66,65s,64s,A5o,K5o,55,54s,53s,A4o,44,A3o,33,A2o,22",
-     "mix": {
-      "cf": "J3s,63s,65o,43s"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,97o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,A5o,K5o,55,54s,53s,A4o,44,A3o,33,A2o,22",
+     "mix": {}
     }
    },
    {
@@ -2272,7 +2254,7 @@
      "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,T8s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
      "call": "",
      "mix": {
-      "rf": "K6s,QTo"
+      "rf": "QTo"
      }
     }
    },
@@ -2361,7 +2343,7 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
      "mix": {
       "cf": "QTo"
      }
@@ -2374,7 +2356,7 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
      "mix": {
       "cf": "QTo"
      }
@@ -2387,7 +2369,7 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,K9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
      "mix": {
       "cf": "QTo"
      }
@@ -2400,10 +2382,8 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
-     "mix": {
-      "cf": "K3s"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
     }
    },
    {
@@ -2413,10 +2393,8 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,86o,76o,66,65s,64s,63s,A5o,K5o,65o,55,54s,53s,A4o,K4o,44,43s,A3o,K3o,33,A2o,K2o,22",
-     "mix": {
-      "cf": "T7o"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,Q7o,T7o,97o,87o,77,76s,75s,74s,A6o,K6o,Q6o,86o,76o,66,65s,64s,63s,A5o,K5o,65o,55,54s,53s,A4o,K4o,44,43s,A3o,K3o,33,A2o,K2o,22",
+     "mix": {}
     }
    },
    {
@@ -2501,7 +2479,7 @@
     "opener": "CO",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,J9o,99,98s,97s,A8o,K8o,Q8o,88,87s,A7o,K7o,77,76s,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,33,A2o,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,J9o,99,98s,A8o,K8o,Q8o,88,87s,A7o,K7o,77,76s,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,33,A2o,22",
      "mix": {}
     }
    },
@@ -2521,9 +2499,11 @@
     "type": "push",
     "hero": "BTN",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,Q8o,J8o,T8o,88,87s,86s,A7o,K7o,Q7o,77,76s,A6o,K6o,Q6o,66,A5o,K5o,Q5o,55,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,A8o,K8o,Q8o,J8o,T8o,88,87s,A7o,K7o,Q7o,77,76s,A6o,K6o,Q6o,66,A5o,K5o,Q5o,55,A4o,K4o,44,A3o,K3o,33,A2o,K2o,22",
      "call": "",
-     "mix": {}
+     "mix": {
+      "rf": "86s"
+     }
     }
    },
    {
@@ -2579,7 +2559,7 @@
   "ante": true,
   "bbAnte": true,
   "depthBb": 8,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 8bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -2654,10 +2634,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
-     "mix": {
-      "cf": "QTs"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
+     "mix": {}
     }
    },
    {
@@ -2691,7 +2669,9 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
-     "mix": {}
+     "mix": {
+      "cf": "QJs"
+     }
     }
    },
    {
@@ -2702,7 +2682,9 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
-     "mix": {}
+     "mix": {
+      "cf": "QJs"
+     }
     }
    },
    {
@@ -2713,7 +2695,9 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
-     "mix": {}
+     "mix": {
+      "cf": "QJs"
+     }
     }
    },
    {
@@ -2724,7 +2708,9 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
-     "mix": {}
+     "mix": {
+      "cf": "QJs"
+     }
     }
    },
    {
@@ -2746,9 +2732,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,99,98s,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
-     "mix": {
-      "cf": "T8s"
-     }
+     "mix": {}
     }
    },
    {
@@ -2988,7 +2972,7 @@
   "ante": true,
   "bbAnte": true,
   "depthBb": 10,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 10bb, 1bb big-blind ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -2996,10 +2980,10 @@
     "type": "push",
     "hero": "UTG",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A5s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,99,88,77,66,55,44,33",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,99,88,77,66,55,44,33",
      "call": "",
      "mix": {
-      "rf": "A6s,98s"
+      "rf": "98s"
      }
     }
    },
@@ -3066,7 +3050,9 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
-     "mix": {}
+     "mix": {
+      "cf": "A7s"
+     }
     }
    },
    {
@@ -3076,9 +3062,9 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44",
      "mix": {
-      "cf": "A3s,QTs"
+      "cf": "33"
      }
     }
    },
@@ -3087,11 +3073,9 @@
     "type": "push",
     "hero": "UTG1",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,88,77,66,55,44,33,22",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,88,77,66,55,44,33,22",
      "call": "",
-     "mix": {
-      "rf": "A2s"
-     }
+     "mix": {}
     }
    },
    {
@@ -3153,7 +3137,7 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A5s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
      "mix": {}
     }
    },
@@ -3274,10 +3258,8 @@
     "opener": "HJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
-     "mix": {
-      "cf": "JTs"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -3289,7 +3271,7 @@
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
      "mix": {
-      "cf": "T9s,A2o"
+      "cf": "A2o"
      }
     }
    },
@@ -3407,7 +3389,7 @@
   "ante": false,
   "bbAnte": false,
   "depthBb": 4,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 4bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -3415,7 +3397,7 @@
     "type": "push",
     "hero": "UTG",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
      "call": "",
      "mix": {}
     }
@@ -3427,7 +3409,7 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
      "mix": {}
     }
    },
@@ -3438,7 +3420,7 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
      "mix": {}
     }
    },
@@ -3449,7 +3431,7 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
      "mix": {}
     }
    },
@@ -3460,7 +3442,7 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
      "mix": {}
     }
    },
@@ -3471,7 +3453,7 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33",
      "mix": {}
     }
    },
@@ -3482,10 +3464,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
-     "mix": {
-      "cf": "T8s,98s,A4o"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,A9o,99,A8o,88,A7o,77,66,A5o,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -3495,10 +3475,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,A8o,98o,88,87s,86s,85s,A7o,77,76s,75s,A6o,66,65s,64s,A5o,55,54s,A4o,44,A3o,33,A2o,22",
-     "mix": {
-      "cf": "Q3s,J5s,T8o,87o"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,A8o,88,87s,86s,85s,A7o,77,76s,75s,A6o,66,65s,64s,A5o,55,54s,A4o,44,A3o,33,A2o,22",
+     "mix": {}
     }
    },
    {
@@ -3518,10 +3496,8 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
-     "mix": {
-      "cf": "QTs,A5o"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -3531,10 +3507,8 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
-     "mix": {
-      "cf": "QTs,A5o"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -3544,10 +3518,8 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
-     "mix": {
-      "cf": "QTs,A5o"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -3557,10 +3529,8 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,55,44,33,22",
-     "mix": {
-      "cf": "QTs,A5o"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,66,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -3570,10 +3540,8 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
-     "mix": {
-      "cf": "QTo"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
+     "mix": {}
     }
    },
    {
@@ -3583,10 +3551,8 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,T8o,98o,88,87s,86s,85s,A7o,K7o,87o,77,76s,75s,A6o,K6o,66,65s,64s,A5o,55,54s,53s,A4o,44,A3o,33,A2o,22",
-     "mix": {
-      "cf": "J8o,74s"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,T8o,98o,88,87s,86s,85s,A7o,K7o,87o,77,76s,75s,A6o,K6o,66,65s,64s,A5o,55,54s,A4o,44,A3o,33,A2o,22",
+     "mix": {}
     }
    },
    {
@@ -3596,9 +3562,7 @@
     "ranges": {
      "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,ATo,KTo,QTo,TT,T9s,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
      "call": "",
-     "mix": {
-      "rf": "K7s"
-     }
+     "mix": {}
     }
    },
    {
@@ -3608,9 +3572,9 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
      "mix": {
-      "cf": "JTs"
+      "cf": "KTo"
      }
     }
    },
@@ -3621,9 +3585,9 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
      "mix": {
-      "cf": "JTs"
+      "cf": "KTo"
      }
     }
    },
@@ -3634,9 +3598,9 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,33,22",
      "mix": {
-      "cf": "JTs"
+      "cf": "KTo"
      }
     }
    },
@@ -3648,9 +3612,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,88,87s,A7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
-     "mix": {
-      "cf": "JTo"
-     }
+     "mix": {}
     }
    },
    {
@@ -3717,9 +3679,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,A7o,K7o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,A5o,K5o,55,54s,53s,A4o,K4o,44,A3o,K3o,33,A2o,22",
-     "mix": {
-      "cf": "43s"
-     }
+     "mix": {}
     }
    },
    {
@@ -3751,9 +3711,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,99,98s,A8o,K8o,88,87s,A7o,K7o,77,76s,A6o,66,A5o,55,A4o,44,A3o,33,A2o,22",
-     "mix": {
-      "cf": "Q9o"
-     }
+     "mix": {}
     }
    },
    {
@@ -3763,8 +3721,10 @@
     "opener": "CO",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,97o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,63s,A5o,K5o,55,54s,53s,A4o,K4o,44,43s,A3o,K3o,33,A2o,K2o,22",
-     "mix": {}
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s,J3s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s,T5s,T4s,A9o,K9o,Q9o,J9o,T9o,99,98s,97s,96s,95s,A8o,K8o,Q8o,J8o,T8o,98o,88,87s,86s,85s,84s,A7o,K7o,87o,77,76s,75s,74s,A6o,K6o,76o,66,65s,64s,63s,A5o,K5o,55,54s,53s,A4o,K4o,44,43s,A3o,K3o,33,A2o,K2o,22",
+     "mix": {
+      "cf": "97o"
+     }
     }
    },
    {
@@ -3772,9 +3732,11 @@
     "type": "push",
     "hero": "BTN",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,A9o,K9o,Q9o,J9o,T9o,99,98s,A8o,K8o,Q8o,88,A7o,K7o,77,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,22",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,ATo,KTo,QTo,JTo,TT,T9s,T8s,A9o,K9o,Q9o,J9o,T9o,99,98s,A8o,K8o,Q8o,88,A7o,K7o,77,A6o,K6o,66,A5o,K5o,55,A4o,K4o,44,A3o,K3o,33,A2o,22",
      "call": "",
-     "mix": {}
+     "mix": {
+      "rf": "T7s"
+     }
     }
    },
    {
@@ -3830,7 +3792,7 @@
   "ante": false,
   "bbAnte": false,
   "depthBb": 6,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 6bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -3916,10 +3878,8 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,88,77,66,55,44,33",
-     "mix": {
-      "cf": "K9s"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "mix": {}
     }
    },
    {
@@ -3927,10 +3887,10 @@
     "type": "push",
     "hero": "UTG1",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,88,77,66,55,44,33",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,88,77,66,55,44,33",
      "call": "",
      "mix": {
-      "rf": "A3s,98s,22"
+      "rf": "22"
      }
     }
    },
@@ -3993,7 +3953,7 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
      "mix": {}
     }
    },
@@ -4060,9 +4020,9 @@
     "opener": "LJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
      "mix": {
-      "cf": "QTs,KJo"
+      "cf": "KJo"
      }
     }
    },
@@ -4074,9 +4034,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,66,A5o,55,44,33,22",
-     "mix": {
-      "cf": "Q9s"
-     }
+     "mix": {}
     }
    },
    {
@@ -4241,7 +4199,7 @@
   "ante": false,
   "bbAnte": false,
   "depthBb": 8,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 8bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -4252,7 +4210,7 @@
      "raise": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,JJ,JTs,TT,T9s,99,88,77,66,55,44",
      "call": "",
      "mix": {
-      "rf": "A8s,Q9s"
+      "rf": "Q9s"
      }
     }
    },
@@ -4263,9 +4221,9 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
      "mix": {
-      "cf": "ATs,AJo"
+      "cf": "AJo"
      }
     }
    },
@@ -4276,9 +4234,9 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
      "mix": {
-      "cf": "ATs,AJo"
+      "cf": "AJo"
      }
     }
    },
@@ -4289,9 +4247,9 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
      "mix": {
-      "cf": "ATs,AJo"
+      "cf": "AJo"
      }
     }
    },
@@ -4302,9 +4260,9 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
      "mix": {
-      "cf": "ATs,AJo"
+      "cf": "AJo"
      }
     }
    },
@@ -4315,9 +4273,9 @@
     "opener": "UTG",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
+     "call": "AA,AKs,AQs,AJs,ATs,AKo,KK,AQo,QQ,JJ,TT,99,88,77",
      "mix": {
-      "cf": "ATs,AJo"
+      "cf": "AJo"
      }
     }
    },
@@ -4341,7 +4299,7 @@
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66",
      "mix": {
-      "cf": "KJs,KQo"
+      "cf": "KQo"
      }
     }
    },
@@ -4408,10 +4366,8 @@
     "opener": "UTG1",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66",
-     "mix": {
-      "cf": "55"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,AQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {}
     }
    },
    {
@@ -4430,11 +4386,9 @@
     "type": "push",
     "hero": "LJ",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,A9o,99,98s,88,77,66,55,44,33",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,JJ,JTs,J9s,ATo,TT,T9s,99,98s,88,77,66,55,44,33,22",
      "call": "",
-     "mix": {
-      "rf": "22"
-     }
+     "mix": {}
     }
    },
    {
@@ -4489,9 +4443,7 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,88,77,66,55,44,33",
-     "mix": {
-      "cf": "QJs"
-     }
+     "mix": {}
     }
    },
    {
@@ -4546,10 +4498,8 @@
     "opener": "HJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
-     "mix": {
-      "cf": "QTs"
-     }
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44,33,22",
+     "mix": {}
     }
    },
    {
@@ -4594,7 +4544,9 @@
     "ranges": {
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,44,33,22",
-     "mix": {}
+     "mix": {
+      "cf": "A4o"
+     }
     }
    },
    {
@@ -4616,8 +4568,10 @@
     "opener": "BTN",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
-     "mix": {}
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,AJo,KJo,JJ,JTs,ATo,KTo,TT,A9o,99,A8o,88,A7o,77,A6o,66,A5o,55,A4o,44,A3o,33,22",
+     "mix": {
+      "cf": "QJo"
+     }
     }
    },
    {
@@ -4664,7 +4618,7 @@
   "ante": false,
   "bbAnte": false,
   "depthBb": 10,
-  "source": "tools/pushfold/solve.py",
+  "source": "tools/pushfold/tables.py",
   "note": "Push/fold Nash equilibrium, chip EV, solved in this repo: 8 seats, every stack 10bb, no ante. No overcalls; card removal exact between shover and caller. Hands played both ways at equilibrium are 50/50.",
   "spots": [
    {
@@ -4672,11 +4626,9 @@
     "type": "push",
     "hero": "UTG",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,KJs,KTs,AQo,QQ,QJs,QTs,AJo,JJ,JTs,TT,99,88,77,66",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,JJ,JTs,TT,99,88,77,66",
      "call": "",
-     "mix": {
-      "rf": "KQo"
-     }
+     "mix": {}
     }
    },
    {
@@ -4956,8 +4908,10 @@
     "opener": "HJ",
     "ranges": {
      "raise": "",
-     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55,44",
-     "mix": {}
+     "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,AKo,KK,KQs,KJs,AQo,KQo,QQ,AJo,JJ,ATo,TT,99,88,77,66,55",
+     "mix": {
+      "cf": "44"
+     }
     }
    },
    {
@@ -4976,10 +4930,10 @@
     "type": "push",
     "hero": "CO",
     "ranges": {
-     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,JTo,TT,T9s,T8s,A9o,99,98s,A8o,88,87s,A7o,77,66,A5o,55,44,33,22",
+     "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,AQo,KQo,QQ,QJs,QTs,Q9s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,ATo,JTo,TT,T9s,T8s,A9o,99,98s,A8o,88,A7o,77,66,A5o,55,44,33,22",
      "call": "",
      "mix": {
-      "rf": "KTo"
+      "rf": "KTo,87s"
      }
     }
    },
@@ -5003,7 +4957,7 @@
      "raise": "",
      "call": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,AJo,JJ,ATo,TT,A9o,99,A8o,88,77,66,55,44",
      "mix": {
-      "cf": "A5s,33"
+      "cf": "A5s"
      }
     }
    },

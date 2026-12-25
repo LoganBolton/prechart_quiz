@@ -7,6 +7,7 @@ Writes tools/data/equity169.json:
     hands   the 169 hands in chart order (AA, AKs, AKo, ...)
     eq      eq[a][b] = share of the pot hand a wins against hand b, ties split,
             averaged over every pair of combos that share no card
+    tie     tie[a][b] = how often they split the pot (ICM needs splits apart)
     pairs   pairs[a][b] = how many such combo pairs there are (the card-removal
             weight: 6 * 6 = 36 for AA v KK, 6 for AA v AA, 4 * 9 = 36 for AKs v AKo ...)
 
@@ -106,21 +107,24 @@ def main(binary):
     n = len(H)
     eq = [[0.0] * n for _ in range(n)]
     pairs = [[0] * n for _ in range(n)]
+    ties = [[0.0] * n for _ in range(n)]
     for ia, a in enumerate(H):
         for ib in range(ia, n):
             b = H[ib]
             items = plan[(a, b)]
-            w = t2 = 0
+            w = t2 = t1 = 0
             for m in items:
                 win, tie, lose = res[m]
-                w += win + tie / 2; t2 += win + tie + lose
+                w += win + tie / 2; t1 += tie; t2 += win + tie + lose
             e = w / t2
             eq[ia][ib], eq[ib][ia] = e, 1 - e
+            ties[ia][ib] = ties[ib][ia] = t1 / t2
             # combo pairs: a's every combo has the same count of compatible b combos
             cnt = len(C[a]) * len(items)
             pairs[ia][ib] = pairs[ib][ia] = cnt
     with open(OUT, "w") as f:
-        json.dump({"hands": H, "eq": [[round(v, 6) for v in row] for row in eq], "pairs": pairs}, f, separators=(",", ":"))
+        json.dump({"hands": H, "eq": [[round(v, 6) for v in row] for row in eq],
+                   "tie": [[round(v, 6) for v in row] for row in ties], "pairs": pairs}, f, separators=(",", ":"))
     print("wrote", os.path.relpath(OUT), file=sys.stderr)
 
 
