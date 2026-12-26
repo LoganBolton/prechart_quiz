@@ -25,8 +25,9 @@ or 3bb from the small blind.
 
 Settings → GAME → MTT switches to short-stack push/fold at an 8-seat table:
 shove or fold when it's folded to you, call or fold when someone has shoved.
-The number by each seat is that player's stack in big blinds, after blinds and
-ante. A red number is the size of the shove.
+Everything is in big blinds: the box is what a player has left, the number by
+their chips is what they've bet, and POT is all of it plus the big blind's 1bb
+ante.
 
 - **STACKS**: MIXED gives everyone a different stack. EVEN gives everyone 4, 6,
   8 or 10bb.

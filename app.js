@@ -20,9 +20,20 @@
   var STAGE_W = 118, STAGE_H = 138, CX = 59, CY = 54, HALF_STRAIGHT = 12, R_TABLE = 32, R_FELT = 27;
   // Seat centres, clockwise from hero at the bottom centre.
   var SEATS = {
-    6: [[59, 92], [15, 72], [15, 36], [59, 16], [103, 36], [103, 72]],
-    8: [[59, 92], [25, 83], [11, 54], [25, 22], [59, 16], [93, 22], [107, 54], [93, 83]]
+    6: [[59, 92], [15, 72], [15, 36], [59, 16], [103, 36], [103, 72]]
   };
+  // Tournament table, 8 seats, same order: centre of the player's box, of the
+  // chips they have bet, and of the dealer button when they have it.
+  var MTT_AT = [
+    { box: [59, 94], bet: [59, 75], d: [75, 91] },
+    { box: [23, 84], bet: [37, 66], d: [39, 86] },
+    { box: [11, 54], bet: [34, 52], d: [14, 41] },
+    { box: [24, 22], bet: [38, 39], d: [40, 20] },
+    { box: [59, 14], bet: [59, 32], d: [75, 16] },
+    { box: [94, 22], bet: [80, 39], d: [78, 20] },
+    { box: [107, 54], bet: [84, 52], d: [104, 41] },
+    { box: [95, 84], bet: [81, 66], d: [79, 86] }
+  ];
 
   // ---------- sprites ----------
   var SPR = {
@@ -460,8 +471,46 @@
     return i < hero ? 'folded' : 'wait';
   }
 
+  function div(cls, text) {
+    var el = document.createElement('div');
+    el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  // Tournament table. Here the sizes are the question, so everything has its
+  // number, in big blinds: a player's box holds what they have left, the chips
+  // in front of them carry what they have bet, and the middle is the whole pot.
+  function renderMtt() {
+    var spot = current.spot, set = spot.set, order = POS[8], heroIdx = order.indexOf(spot.hero), seats = $('seats');
+    var pot = set.bbAnte ? 1 : 0; // the big blind's ante goes straight to the middle
+    seats.textContent = '';
+    for (var k = 0; k < 8; k++) {
+      var i = (heroIdx + k) % 8, pos = order[i], at = MTT_AT[k], stack = set.stacks ? set.stacks[i] : set.depthBb;
+      var state = seatState(spot, pos, order), shoved = state === 'raise';
+      var bet = shoved ? stack : pos === 'SB' ? 0.5 : pos === 'BB' ? 1 : 0;
+      var box = div('player ' + (k === 0 ? 'hero' : state));
+      box.appendChild(div('name', TAG[pos] || pos));
+      box.appendChild(div('left', shoved ? 'ALL IN' : String(stack - bet - (pos === 'BB' && set.bbAnte ? 1 : 0))));
+      seats.appendChild(place(box, at.box[0] - 10.5, at.box[1] - 7.5));
+      if (bet) {
+        pot += bet;
+        var chips = bet < 1 ? 1 : bet === 1 ? 2 : bet <= 10 ? 3 : 4, label = String(bet), tag = div('amount', label);
+        var x = at.bet[0] - (10 + label.length * 4 + 2) / 2; // chips, then the number, centred together
+        seats.appendChild(chipStack(chips, shoved ? CHIP.raise : CHIP.blind, x + 4.5, at.bet[1]));
+        if (shoved) tag.className += ' shove';
+        seats.appendChild(place(tag, x + 10, at.bet[1] - 3.5));
+      }
+      if (pos === 'BTN') seats.appendChild(place(spr('dealer', { o: '#05070d', w: '#ffffff', d: '#05070d' }, U), at.d[0] - 4.5, at.d[1] - 4.5));
+    }
+    var mid = div('pot');
+    mid.appendChild(div('name', 'POT'));
+    mid.appendChild(div('left', String(pot)));
+    seats.appendChild(place(mid, CX - 10, CY - 6));
+  }
+
   // Seats, chips and the dealer button for the current hand.
   function renderSeats() {
+    if (current.spot.set.game === 'mtt') { renderMtt(); return; }
     var spot = current.spot, n = tableSize(), order = POS[n], heroIdx = order.indexOf(spot.hero);
     var seats = $('seats');
     seats.textContent = '';
@@ -475,21 +524,10 @@
       plate.className = 'plate';
       plate.textContent = label;
       seat.appendChild(plate);
-      if (spot.set.game === 'mtt') {
-        // Chips behind, in big blinds, after blinds and ante. For the player
-        // who shoved, in red, the size of the shove.
-        var num = document.createElement('div'), behind = (spot.set.stacks ? spot.set.stacks[order.indexOf(pos)] : spot.set.depthBb) -
-          (state === 'raise' ? 0 : pos === 'SB' ? 0.5 : pos === 'BB' ? 1 + (spot.set.bbAnte ? 1 : 0) : 0);
-        num.className = 'num' + (at[1] < CY ? ' up' : ''); // above the plate on the far side, clear of the rim
-        num.textContent = String(behind);
-        seat.appendChild(num);
-      }
-      // Hero's plate moves up a little to fit the stack number above the cards.
-      seats.appendChild(place(seat, at[0] - (wide ? 10.5 : 8.5), at[1] - (k === 0 && spot.set.game === 'mtt' ? 5 : 2)));
+      seats.appendChild(place(seat, at[0] - (wide ? 10.5 : 8.5), at[1] - 2));
 
       // Chips sit right in front of the seat that put them in.
-      // A 3-bet or an all-in shove is two stacks, so it reads as big.
-      var bet = inFront(at, 0.4), twoStacks = state === 'raise' && (spot.type === 'vs3bet' || spot.type === 'vspush');
+      var bet = inFront(at, 0.4), twoStacks = state === 'raise' && spot.type === 'vs3bet';
       var out = null, pal = CHIP.blind; // out: [x, y, chips] per stack
       if (twoStacks) {
         // A 3-bet is two stacks, so it reads as bigger than hero's open. They
@@ -506,7 +544,7 @@
         seats.appendChild(chipStack(st[2], pal, st[0] + shift[0], st[1] + shift[1]));
         placed.push([st[0] + shift[0], st[1] + shift[1], st[2]]);
       });
-      if (spot.set.ante && (!spot.set.bbAnte || pos === 'BB')) { // a big-blind ante is posted by the BB alone
+      if (spot.set.ante) {
         var an = inFront(at, 0.82);
         seats.appendChild(chipStack(1, CHIP.ante, an[0], an[1]));
       }
